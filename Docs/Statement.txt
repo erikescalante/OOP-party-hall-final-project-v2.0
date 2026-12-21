@@ -1,0 +1,68 @@
+Proyecto integrador. Ciclo 2025
+
+Desarrollo:
+
+    En cada proyecto se espera que:
+
+    - Se haga el diagrama de clases UML
+
+    - Se diseñe e implemente cada una de las clases completas: variables de instancia, constructores, 
+      propiedades y métodos de instancia básicos (es decir, con los métodos completos aun cuando en 
+      la aplicación no se los utilice)
+
+    - Se haga la aplicación donde se crean y cargan los objetos intervinientes (se puede usar 
+      carga desde archivo de texto, NO es obligatorio). Por ejemplo: si el proyecto es sobre un
+      supermercado que tiene productos y proveedores, deberán crear el supermercado, cargarle
+      algunos productos y algunos proveedores para luego poder dar respuesta a las opciones del
+      menú solicitado. Si el enunciado no lo solicita, no deben simular atención de clientes y
+      proveedores, ni ventas, ni reposiciones, etc. (para acotar la longitud del desarrollo)
+
+    - Se presenta el menú de opciones solicitado en el problema y se implementan las funciones
+      que dan respuesta a esos ítems. En la mayoría de los casos, deben desarrollar funciones del
+      Main que invocan a los métodos de las clases diseñadas. En menor escala, se invocan desde
+      el menú los métodos ya implementados en las clases. La idea es que NO pongan adentro de
+      las clases como métodos todos los requerimientos del menú porque simplifican la solución y
+      personalizan las clases basándose en el enunciado (¡y conceptualmente es erróneo!). La aplicación
+      debe plantear la lógica de resolución del problema haciendo uso de las clases intervinientes.
+
+    - Deben usar herencia que se verá reflejado en el código y en el diagrama UML.
+
+    - Es obligación que implementen al menos un manejador de excepciones, que se pide en forma explícita 
+      en cada proyecto. Si desean agregar otros, no hay problema.
+
+
+Consigna:
+
+    En un salón de fiestas se tienen registrados los eventos contratados y el conjunto de empleados que
+    trabaja de forma fija en los eventos. De cada evento se almacena: nombre y dni del cliente, fecha y
+    hora del evento, tipo de evento (cumpleaños de 15, casamientos, bautismos, etc.), encargado, lista
+    de servicios contratados, costo total (se calcula según el precio de los servicios contratados y la
+    cantidad) y monto de la seña. De cada servicio ofrecido se almacena nombre del servicio (catering,
+    bebida, mozos, DJ, inflables, cama elástica, etc.), descripción (detalle de lo que incluye el servicio),
+    cantidad solicitada, costo unitario del servicio. De cada empleado se registra su nombre y apellido,
+    dni, nro. de legajo, sueldo y tarea que desempeña. El encargado de un evento es un empleado que
+    organiza y controla el desarrollo del evento y cobra un plus sobre el sueldo. 
+    Se deberá desarrollar una aplicación, utilizando las clases que considere necesarias, utilizando
+    herencia cuando corresponda.    
+    
+    La aplicación debe proveer, mediante un menú, las siguientes funcionalidades:
+
+    - Agregar un servicio.
+
+    - Eliminar un servicio.
+
+    - Dar de alta un empleado/encargado.
+
+    - Dar de baja un empleado/encargado.
+    
+    - Reservar el salón para un evento. El cliente puede incluir en su pedido un solo servicio o
+      varios. El salón toma una sola reserva para la misma fecha. En caso de que ya tenga una
+      reserva previa se levanta una excepción indicando lo ocurrido. Al confirmar la reserva se le
+      asigna un encargado al evento.
+
+    - Cancelar un evento. En caso de que el cliente solicite la cancelación con más de un mes de
+      anticipación a la fecha del servicio, no se le reintegra la seña. En otro caso, el cliente debe
+      abonar el servicio completo.
+    
+    - Submenú de impresión: listado de eventos, de clientes, de empleados, listado de eventos de
+      un mes determinado.
