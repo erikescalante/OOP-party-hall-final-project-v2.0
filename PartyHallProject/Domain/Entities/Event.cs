@@ -1,11 +1,12 @@
 using PartyHallProject.Domain.Enums;
+using PartyHallProject.Domain.Helpers;
 
 namespace PartyHallProject.Domain.Entities;
 
 public class Event(Client client, DateOnly date, TimeOnly time, string type, string managerId, decimal deposit)
 {
     // Fields
-    public string Id { get; private set; } = string.Empty;
+    public string Id { get; private set; } = Utils.GenerateId();
     public Client Client { get; private set; } = client;
     public DateOnly Date { get; private set; } = date;
     public TimeOnly Time { get; private set; } = time;

@@ -1,9 +1,11 @@
+using PartyHallProject.Domain.Helpers;
+
 namespace PartyHallProject.Domain.Entities;
 
 public class Employee(string firstName, string lastName, string dni, string fileNumber, decimal salary, string job)
 {
     // Fields
-    public string Id { get; private set; } = string.Empty;
+    public string Id { get; private set; } = Utils.GenerateId();
     public string FirstName { get; private set; } = firstName;
     public string LastName { get; private set; } = lastName;
     public string Dni { get; private set; } = dni;

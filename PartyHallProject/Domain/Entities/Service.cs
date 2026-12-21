@@ -1,9 +1,11 @@
+using PartyHallProject.Domain.Helpers;
+
 namespace PartyHallProject.Domain.Entities;
 
 public class Service(string name, string description, decimal unitPrice)
 {
     // Fields
-    public string Id { get; private set; } = string.Empty;
+    public string Id { get; private set; } = Utils.GenerateId();
     public string Name { get; private set; } = name;
     public string Description { get; private set; } = description;
     public decimal UnitPrice { get; private set; } = unitPrice;
