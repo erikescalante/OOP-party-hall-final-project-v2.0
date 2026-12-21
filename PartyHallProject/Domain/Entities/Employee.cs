@@ -1,6 +1,23 @@
 namespace PartyHallProject.Domain.Entities;
 
-public class Employee
+public class Employee(string firstName, string lastName, string dni, string fileNumber, decimal salary, string job)
 {
-    
+    // Fields
+    public string Id { get; private set; } = string.Empty;
+    public string FirstName { get; private set; } = firstName;
+    public string LastName { get; private set; } = lastName;
+    public string Dni { get; private set; } = dni;
+    public string FileNumber { get; private set; } = fileNumber;
+    public decimal Salary { get; private set; } = salary;
+    public string Job { get; private set; } = job;
+    public bool IsActive { get; private set; } = true;
+
+    // Methods
+    public void Activate() => IsActive = true;
+    public void Deactivate() => IsActive = false;
+    public virtual decimal GetTotalSalary() => Salary;
+    public Employee UpdateInfo()
+    {
+        throw new NotImplementedException();
+    }
 }

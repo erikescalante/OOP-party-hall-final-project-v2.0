@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Page-1" id="qrnwC-Ga7CVBpq9XE1yI">
-    <mxGraphModel dx="1649" dy="1307" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="796" dy="762" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -39,7 +39,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="jI23Z3imOSvtpylzLS-8-1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#B0A4FF;strokeColor=#56517e;strokeWidth=2;fontColor=#312D47;" value="VenueManager" vertex="1">
-          <mxGeometry height="336" width="444" x="669" y="-331" as="geometry">
+          <mxGeometry height="342" width="444" x="669" y="-331" as="geometry">
             <mxRectangle height="30" width="90" x="160" y="110" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
@@ -50,7 +50,7 @@
           <mxGeometry height="8" width="444" y="95" as="geometry" />
         </mxCell>
         <mxCell id="jI23Z3imOSvtpylzLS-8-4" parent="jI23Z3imOSvtpylzLS-8-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#312D47;" value="+ AddService(...) : Service&lt;div&gt;+ RemoveService(string serviceId) : void&lt;/div&gt;&lt;div&gt;+ GetService(string serviceId) : Service?&lt;/div&gt;&lt;div&gt;+ GetServices() : List&amp;lt;Service&amp;gt;&lt;/div&gt;&lt;div&gt;+ AddEmployee(...) : Employee&lt;/div&gt;&lt;div&gt;+ RemoveEmployee(string employeeId) : void&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;+ GetEmployee(string employeeId) : Employee&lt;/div&gt;&lt;div&gt;+ GetEmployees() : List&amp;lt;Employee&amp;gt;&lt;/div&gt;&lt;div&gt;+ GetManagers() : List&amp;lt;EventManager&amp;gt;&lt;/div&gt;&lt;div&gt;+ BookEvent(...) : void&lt;/div&gt;&lt;div&gt;+ CancelEvent(string eventId, DateOnly cancellationDate) : CancellationSummary&lt;/div&gt;&lt;div&gt;+ GetEvent(string eventId) : Event&lt;/div&gt;&lt;div&gt;+ GetEvents() : List&amp;lt;Event&amp;gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;+ GetEventsByMonth(int year, int month) : List&amp;lt;Event&amp;gt;&lt;/div&gt;&lt;div&gt;+ GetClients() : List&amp;lt;Client&amp;gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="233" width="444" y="103" as="geometry" />
+          <mxGeometry height="239" width="444" y="103" as="geometry" />
         </mxCell>
         <mxCell id="jI23Z3imOSvtpylzLS-8-43" edge="1" parent="1" source="jI23Z3imOSvtpylzLS-8-5" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;strokeColor=default;strokeWidth=2;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;startArrow=diamond;startFill=1;startSize=10;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="jI23Z3imOSvtpylzLS-8-21">
           <mxGeometry relative="1" x="0.2158" as="geometry">
@@ -61,7 +61,7 @@
         <mxCell id="fSCApH4CVAc1uY8IFrUU-23" edge="1" parent="1" source="jI23Z3imOSvtpylzLS-8-5" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;strokeColor=default;strokeWidth=2;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;startArrow=diamond;startFill=1;startSize=10;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="fSCApH4CVAc1uY8IFrUU-20">
           <mxGeometry relative="1" x="-0.3997" as="geometry">
             <Array as="points">
-              <mxPoint x="600" y="259.3" />
+              <mxPoint x="600" y="302" />
               <mxPoint x="600" y="378.5" />
             </Array>
             <mxPoint x="335.25" y="293" as="sourcePoint" />
@@ -74,18 +74,18 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="jI23Z3imOSvtpylzLS-8-5" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#B0A4FF;strokeColor=#56517e;strokeWidth=2;fontColor=#312D47;" value="Event" vertex="1">
-          <mxGeometry height="227" width="267" x="271" y="89" as="geometry">
+          <mxGeometry height="284" width="267" x="271" y="89" as="geometry">
             <mxRectangle height="30" width="90" x="160" y="110" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="jI23Z3imOSvtpylzLS-8-6" parent="jI23Z3imOSvtpylzLS-8-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#312D47;" value="+ Id : string&lt;div&gt;+ Client : Client&lt;/div&gt;&lt;div&gt;+ Date : DateOnly&lt;/div&gt;&lt;div&gt;+ Time : TimeOnly&lt;/div&gt;&lt;div&gt;+ Type : string&lt;/div&gt;&lt;div&gt;+ ManagerId : string&amp;nbsp;&lt;/div&gt;&lt;div&gt;+ ContractedServices : List&amp;lt;ContractedService&amp;gt;&lt;/div&gt;&lt;div&gt;+ /TotalAmount : decimal&lt;/div&gt;&lt;div&gt;+ Deposit : decimal&lt;/div&gt;&lt;div&gt;+ Status : EventStatus&lt;/div&gt;" vertex="1">
+        <mxCell id="jI23Z3imOSvtpylzLS-8-6" parent="jI23Z3imOSvtpylzLS-8-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#312D47;" value="+ Id : string&lt;div&gt;+ Client : Client&lt;/div&gt;&lt;div&gt;+ Date : DateOnly&lt;/div&gt;&lt;div&gt;+ Time : TimeOnly&lt;/div&gt;&lt;div&gt;+ Type : string&lt;/div&gt;&lt;div&gt;+ ManagerId : string&amp;nbsp;&lt;/div&gt;&lt;div&gt;- Services : List&amp;lt;ContractedService&amp;gt;&lt;/div&gt;&lt;div&gt;+ /TotalAmount : decimal&lt;/div&gt;&lt;div&gt;+ Deposit : decimal&lt;/div&gt;&lt;div&gt;+ Status : EventStatus?&lt;/div&gt;" vertex="1">
           <mxGeometry height="150" width="267" y="26" as="geometry" />
         </mxCell>
         <mxCell id="jI23Z3imOSvtpylzLS-8-7" parent="jI23Z3imOSvtpylzLS-8-5" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
           <mxGeometry height="8" width="267" y="176" as="geometry" />
         </mxCell>
-        <mxCell id="jI23Z3imOSvtpylzLS-8-8" parent="jI23Z3imOSvtpylzLS-8-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#312D47;" value="+ MarkAsCancelled() : void&lt;div&gt;+ UpdateDetails(...) : void&amp;nbsp;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="43" width="267" y="184" as="geometry" />
+        <mxCell id="jI23Z3imOSvtpylzLS-8-8" parent="jI23Z3imOSvtpylzLS-8-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#312D47;" value="&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(49, 45, 71), rgb(197, 194, 216));&quot;&gt;+ MarkAsConfirmed() : void&lt;/span&gt;&lt;/div&gt;+ MarkAsCancelled() : void&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(49, 45, 71), rgb(197, 194, 216));&quot;&gt;+ GetServices() : List&amp;lt;ContractedServices&amp;gt;&amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(49, 45, 71), rgb(197, 194, 216));&quot;&gt;+ AddService(ContractedService service) : void&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(49, 45, 71), rgb(197, 194, 216));&quot;&gt;+ RemoveService(srtring serviceId) : void&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(49, 45, 71), rgb(197, 194, 216));&quot;&gt;+ UpdateDetails(...) : void&amp;nbsp;&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="267" y="184" as="geometry" />
         </mxCell>
         <mxCell id="jI23Z3imOSvtpylzLS-8-9" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#B0A4FF;strokeColor=#56517e;strokeWidth=2;fontColor=#312D47;" value="EventManager" vertex="1">
           <mxGeometry height="88" width="240" x="271" y="-51" as="geometry">
@@ -119,7 +119,7 @@
           <mxGeometry height="69" width="240" y="157" as="geometry" />
         </mxCell>
         <mxCell id="jI23Z3imOSvtpylzLS-8-17" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#B0A4FF;strokeColor=#56517e;strokeWidth=2;fontColor=#312D47;" value="Service" vertex="1">
-          <mxGeometry height="186" width="305" x="1218.5" y="-123" as="geometry">
+          <mxGeometry height="172" width="305" x="1218.5" y="-119" as="geometry">
             <mxRectangle height="30" width="90" x="160" y="110" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
@@ -129,11 +129,11 @@
         <mxCell id="jI23Z3imOSvtpylzLS-8-19" parent="jI23Z3imOSvtpylzLS-8-17" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
           <mxGeometry height="8" width="305" y="110" as="geometry" />
         </mxCell>
-        <mxCell id="jI23Z3imOSvtpylzLS-8-20" parent="jI23Z3imOSvtpylzLS-8-17" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#312D47;" value="+ Activate() : void&lt;div&gt;+ Deactivate() : void&lt;br&gt;&lt;div&gt;+ UpdateDetails(...) : void&lt;/div&gt;&lt;/div&gt;&lt;div&gt;+ ToContractedService(int quantity): ContractedService&lt;/div&gt;" vertex="1">
-          <mxGeometry height="68" width="305" y="118" as="geometry" />
+        <mxCell id="jI23Z3imOSvtpylzLS-8-20" parent="jI23Z3imOSvtpylzLS-8-17" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#312D47;" value="+ Activate() : void&lt;div&gt;+ Deactivate() : void&lt;br&gt;&lt;div&gt;+ UpdateDetails(...) : void&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="54" width="305" y="118" as="geometry" />
         </mxCell>
         <mxCell id="jI23Z3imOSvtpylzLS-8-21" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#B0A4FF;strokeColor=#56517e;strokeWidth=2;fontColor=#312D47;" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;div&gt;Client&lt;/div&gt;" vertex="1">
-          <mxGeometry height="106" width="120" x="344.5" y="383" as="geometry">
+          <mxGeometry height="106" width="120" x="344.5" y="449" as="geometry">
             <mxRectangle height="30" width="90" x="160" y="110" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
@@ -161,16 +161,16 @@
           <mxGeometry height="43" width="263" y="72" as="geometry" />
         </mxCell>
         <mxCell id="jI23Z3imOSvtpylzLS-8-32" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
-          <mxGeometry height="20" width="30" x="373" y="329" as="geometry" />
+          <mxGeometry height="20" width="30" x="373" y="388" as="geometry" />
         </mxCell>
         <mxCell id="jI23Z3imOSvtpylzLS-8-34" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
-          <mxGeometry height="20" width="30" x="373" y="362" as="geometry" />
+          <mxGeometry height="20" width="30" x="373" y="429" as="geometry" />
         </mxCell>
         <mxCell id="jI23Z3imOSvtpylzLS-8-46" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
           <mxGeometry height="20" width="30" x="621" y="-161" as="geometry" />
         </mxCell>
         <mxCell id="jI23Z3imOSvtpylzLS-8-47" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="0..*" vertex="1">
-          <mxGeometry height="20" width="30" x="1188.5" y="-100" as="geometry" />
+          <mxGeometry height="20" width="30" x="1188.5" y="-96" as="geometry" />
         </mxCell>
         <mxCell id="jI23Z3imOSvtpylzLS-8-50" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="0..*" vertex="1">
           <mxGeometry height="20" width="30" x="511" y="-303" as="geometry" />
@@ -211,24 +211,24 @@
           <mxGeometry height="20" width="30" x="1188.5" y="-301" as="geometry" />
         </mxCell>
         <mxCell id="fSCApH4CVAc1uY8IFrUU-19" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#B0A4FF;strokeColor=#56517e;strokeWidth=2;fontColor=#312D47;" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;div&gt;ContractedService&lt;/div&gt;" vertex="1">
-          <mxGeometry height="151" width="126" x="702" y="296" as="geometry">
+          <mxGeometry height="171" width="250" x="702" y="296" as="geometry">
             <mxRectangle height="30" width="90" x="160" y="110" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="fSCApH4CVAc1uY8IFrUU-20" parent="fSCApH4CVAc1uY8IFrUU-19" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#312D47;" value="&lt;div&gt;+ ServiceId : string&lt;/div&gt;&lt;div&gt;+ Name : string&lt;/div&gt;&lt;div&gt;+ UnitPrice : decimal&lt;/div&gt;&lt;div&gt;+ Quantity : int&lt;/div&gt;&lt;div&gt;+ /Subtotal : decimal&lt;/div&gt;" vertex="1">
-          <mxGeometry height="85" width="126" y="40" as="geometry" />
+          <mxGeometry height="85" width="250" y="40" as="geometry" />
         </mxCell>
         <mxCell id="fSCApH4CVAc1uY8IFrUU-21" parent="fSCApH4CVAc1uY8IFrUU-19" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
-          <mxGeometry height="8" width="126" y="125" as="geometry" />
+          <mxGeometry height="8" width="250" y="125" as="geometry" />
         </mxCell>
-        <mxCell id="fSCApH4CVAc1uY8IFrUU-22" parent="fSCApH4CVAc1uY8IFrUU-19" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#312D47;" value="&lt;div&gt;&amp;nbsp;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="18" width="126" y="133" as="geometry" />
+        <mxCell id="fSCApH4CVAc1uY8IFrUU-22" parent="fSCApH4CVAc1uY8IFrUU-19" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#312D47;" value="&lt;div&gt;+ FromService(Service service, int quantity) : ContractedService&lt;/div&gt;" vertex="1">
+          <mxGeometry height="38" width="250" y="133" as="geometry" />
         </mxCell>
         <mxCell id="fSCApH4CVAc1uY8IFrUU-24" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1..*" vertex="1">
           <mxGeometry height="20" width="30" x="672" y="357" as="geometry" />
         </mxCell>
         <mxCell id="fSCApH4CVAc1uY8IFrUU-25" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
-          <mxGeometry height="20" width="30" x="551" y="240" as="geometry" />
+          <mxGeometry height="20" width="30" x="552" y="280" as="geometry" />
         </mxCell>
         <mxCell id="fSCApH4CVAc1uY8IFrUU-28" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#B0A4FF;strokeColor=#56517e;strokeWidth=2;fontColor=#312D47;" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;div&gt;CancellationSummary&lt;/div&gt;" vertex="1">
           <mxGeometry height="131" width="177" x="1085" y="137" as="geometry">

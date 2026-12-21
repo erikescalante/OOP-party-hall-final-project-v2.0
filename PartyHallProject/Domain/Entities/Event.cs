@@ -1,6 +1,36 @@
+using PartyHallProject.Domain.Enums;
+
 namespace PartyHallProject.Domain.Entities;
 
-public class Event
+public class Event(Client client, DateOnly date, TimeOnly time, string type, string managerId, decimal deposit)
 {
-    
+    // Fields
+    public string Id { get; private set; } = string.Empty;
+    public Client Client { get; private set; } = client;
+    public DateOnly Date { get; private set; } = date;
+    public TimeOnly Time { get; private set; } = time;
+    public string Type { get; private set; } = type;
+    public string ManagerId { get; private set; } = managerId;
+    private List<ContractedService> Services { get; } = [];
+    public decimal TotalAmount => Services.Sum(s => s.Quantity);
+    public decimal Deposit { get; private set; } = deposit;
+    public EventStatus? Status { get; private set; }
+
+    // Methods
+    public void MarkAsConfirmed() => Status = EventStatus.Confirmed;
+    public void MarkAsCancelled() => Status = EventStatus.Cancelled;
+    public List<ContractedService> GetServices() => [.. Services];
+    public void AddService(ContractedService service) => Services.Add(service);
+
+    public void RemoveService(string serviceId)
+    {
+        ContractedService service = Services.FirstOrDefault(s => s.ServiceId == serviceId)
+                                    ?? throw new KeyNotFoundException($"No service with ID '{serviceId}' found in event");
+
+        Services.Remove(service);
+    }
+    public void UpdateDetails()
+    {
+        throw new NotImplementedException();
+    } 
 }

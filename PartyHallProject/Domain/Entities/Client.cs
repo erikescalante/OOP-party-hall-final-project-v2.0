@@ -1,6 +1,3 @@
 namespace PartyHallProject.Domain.Entities;
 
-public class Client
-{
-    
-}
+public record Client(string Dni, string FullName);

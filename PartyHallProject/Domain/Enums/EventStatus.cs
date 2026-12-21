@@ -1,6 +1,7 @@
 namespace PartyHallProject.Domain.Enums;
 
-public class EventStatus
+public enum EventStatus
 {
-    
+    Confirmed,
+    Cancelled
 }

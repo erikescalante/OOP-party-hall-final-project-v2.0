@@ -1,6 +1,19 @@
 namespace PartyHallProject.Domain.Entities;
 
-public class Service
+public class Service(string name, string description, decimal unitPrice)
 {
-    
+    // Fields
+    public string Id { get; private set; } = string.Empty;
+    public string Name { get; private set; } = name;
+    public string Description { get; private set; } = description;
+    public decimal UnitPrice { get; private set; } = unitPrice;
+    public bool IsActive { get; private set; } = true;
+
+    // Methods
+    public void Activate() => IsActive = true;
+    public void Deactivate() => IsActive = false;
+    public Service UpdateDetails()
+    {
+        throw new NotImplementedException();
+    }
 }
