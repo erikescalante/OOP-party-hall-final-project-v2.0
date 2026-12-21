@@ -15,7 +15,7 @@ public class Event(Client client, DateOnly date, TimeOnly time, string type, str
     private List<ContractedService> Services { get; } = [];
     public decimal TotalAmount => Services.Sum(s => s.Quantity);
     public decimal Deposit { get; private set; } = deposit;
-    public EventStatus? Status { get; private set; }
+    public EventStatus? Status { get; private set; } = EventStatus.Confirmed;
 
     /**** METHODS ****/
     public void MarkAsConfirmed() => Status = EventStatus.Confirmed;
