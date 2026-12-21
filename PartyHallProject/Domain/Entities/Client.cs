@@ -1,3 +1,6 @@
 namespace PartyHallProject.Domain.Entities;
 
-public record Client(string Dni, string FullName);
+public record Client(
+    string Dni, 
+    string FullName
+    );

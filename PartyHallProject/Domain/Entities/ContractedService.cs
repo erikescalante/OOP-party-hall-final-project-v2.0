@@ -1,6 +1,11 @@
 namespace PartyHallProject.Domain.Entities;
 
-public record ContractedService(string ServiceId, string Name, decimal UnitPrice, int Quantity)
+public record ContractedService(
+    string ServiceId, 
+    string Name, 
+    decimal UnitPrice, 
+    int Quantity
+    )
 {
     public decimal SubTotal => Quantity * UnitPrice;
     

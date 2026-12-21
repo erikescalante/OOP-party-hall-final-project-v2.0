@@ -1,3 +1,4 @@
+using PartyHallProject.Domain.DTOs;
 using PartyHallProject.Domain.Helpers;
 
 namespace PartyHallProject.Domain.Entities;
@@ -18,8 +19,14 @@ public class Employee(string firstName, string lastName, string dni, string file
     public void Activate() => IsActive = true;
     public void Deactivate() => IsActive = false;
     public virtual decimal GetTotalSalary() => Salary;
-    public Employee UpdateInfo()
+
+    public virtual void UpdateInfo(EmployeeDto employeeDto)
     {
-        throw new NotImplementedException();
+        FirstName = employeeDto.FirstName;
+        LastName = employeeDto.LastName;
+        Dni = employeeDto.Dni;
+        FileNumber = employeeDto.FileNumber;
+        Salary = employeeDto.Salary;
+        Job = employeeDto.Job;
     }
 }

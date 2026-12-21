@@ -1,3 +1,4 @@
+using PartyHallProject.Domain.DTOs;
 using PartyHallProject.Domain.Helpers;
 
 namespace PartyHallProject.Domain.Entities;
@@ -14,8 +15,10 @@ public class Service(string name, string description, decimal unitPrice)
     /**** METHODS ****/
     public void Activate() => IsActive = true;
     public void Deactivate() => IsActive = false;
-    public Service UpdateDetails()
+    public void UpdateDetails(ServiceDto serviceDto)
     {
-        throw new NotImplementedException();
+        Name = serviceDto.Name;
+        Description = serviceDto.Description;
+        UnitPrice = serviceDto.UnitPrice;
     }
 }

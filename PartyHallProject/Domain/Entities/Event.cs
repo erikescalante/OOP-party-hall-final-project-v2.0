@@ -1,3 +1,4 @@
+using PartyHallProject.Domain.DTOs;
 using PartyHallProject.Domain.Enums;
 using PartyHallProject.Domain.Helpers;
 
@@ -30,8 +31,13 @@ public class Event(Client client, DateOnly date, TimeOnly time, string type, str
 
         Services.Remove(service);
     }
-    public void UpdateDetails()
+    public void UpdateDetails(EventDto eventDto)
     {
-        throw new NotImplementedException();
+        Client = eventDto.Client;
+        Date = eventDto.Date;
+        Time = eventDto.Time;
+        Type = eventDto.Type;
+        ManagerId = eventDto.ManagerId;
+        Deposit = eventDto.Deposit;
     } 
 }
