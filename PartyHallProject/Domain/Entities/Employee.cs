@@ -4,7 +4,7 @@ namespace PartyHallProject.Domain.Entities;
 
 public class Employee(string firstName, string lastName, string dni, string fileNumber, decimal salary, string job)
 {
-    // Fields
+    /**** FIELDS ****/
     public string Id { get; private set; } = Utils.GenerateId();
     public string FirstName { get; private set; } = firstName;
     public string LastName { get; private set; } = lastName;
@@ -14,7 +14,7 @@ public class Employee(string firstName, string lastName, string dni, string file
     public string Job { get; private set; } = job;
     public bool IsActive { get; private set; } = true;
 
-    // Methods
+    /**** METHODS ****/
     public void Activate() => IsActive = true;
     public void Deactivate() => IsActive = false;
     public virtual decimal GetTotalSalary() => Salary;

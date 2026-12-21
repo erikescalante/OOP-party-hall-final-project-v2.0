@@ -5,7 +5,7 @@ namespace PartyHallProject.Domain.Entities;
 
 public class Event(Client client, DateOnly date, TimeOnly time, string type, string managerId, decimal deposit)
 {
-    // Fields
+    /**** FIELDS ****/
     public string Id { get; private set; } = Utils.GenerateId();
     public Client Client { get; private set; } = client;
     public DateOnly Date { get; private set; } = date;
@@ -17,7 +17,7 @@ public class Event(Client client, DateOnly date, TimeOnly time, string type, str
     public decimal Deposit { get; private set; } = deposit;
     public EventStatus? Status { get; private set; }
 
-    // Methods
+    /**** METHODS ****/
     public void MarkAsConfirmed() => Status = EventStatus.Confirmed;
     public void MarkAsCancelled() => Status = EventStatus.Cancelled;
     public List<ContractedService> GetServices() => [.. Services];
