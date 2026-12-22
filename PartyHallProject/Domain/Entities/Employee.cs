@@ -4,9 +4,9 @@ using PartyHallProject.Domain.Helpers;
 
 namespace PartyHallProject.Domain.Entities;
 
-[JsonPolymorphic(TypeDiscriminatorPropertyName = "type")]
-[JsonDerivedType(typeof(Employee), "employee")]
-[JsonDerivedType(typeof(EventManager), "eventManager")]
+[JsonPolymorphic(TypeDiscriminatorPropertyName = "Type")]
+[JsonDerivedType(typeof(Employee), "Employee")]
+[JsonDerivedType(typeof(EventManager), "EventManager")]
 [method: JsonConstructor]
 public class Employee(
     string id,
@@ -52,5 +52,11 @@ public class Employee(
         FileNumber = dto.FileNumber;
         Salary = dto.Salary;
         Job = dto.Job;
+    }
+
+    public override string ToString()
+    {
+        string status = IsActive ? "Active" : "Inactive";
+        return $"[{FileNumber}] ID: {id} | DNI: {dni} | {LastName}, {FirstName} | {Job} | Salary: ${GetTotalSalary():N2} ({status})";
     }
 }

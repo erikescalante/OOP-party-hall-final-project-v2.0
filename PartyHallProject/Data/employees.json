@@ -1,6 +1,6 @@
 [
   {
-    "type": "employee",
+    "Type": "Employee",
     "Id": "f82a1b3",
     "FirstName": "Luciana",
     "LastName": "Fernandez",
@@ -11,7 +11,7 @@
     "IsActive": true
   },
   {
-    "type": "employee",
+    "Type": "Employee",
     "Id": "b73c9d2",
     "FirstName": "Matias",
     "LastName": "Gonzalez",
@@ -22,7 +22,7 @@
     "IsActive": false
   },
   {
-    "type": "eventManager",
+    "Type": "EventManager",
     "SalaryBonus": 750,
     "Id": "d91e4f6",
     "FirstName": "Camila",
@@ -34,7 +34,7 @@
     "IsActive": true
   },
   {
-    "type": "employee",
+    "Type": "Employee",
     "Id": "a42f8c1",
     "FirstName": "Santiago",
     "LastName": "Martinez",
@@ -45,7 +45,7 @@
     "IsActive": true
   },
   {
-    "type": "employee",
+    "Type": "Employee",
     "Id": "e65b2a9",
     "FirstName": "Valentina",
     "LastName": "Torres",
@@ -56,7 +56,7 @@
     "IsActive": false
   },
   {
-    "type": "eventManager",
+    "Type": "EventManager",
     "SalaryBonus": 500,
     "Id": "c38d7e2",
     "FirstName": "Federico",
@@ -68,7 +68,7 @@
     "IsActive": true
   },
   {
-    "type": "employee",
+    "Type": "Employee",
     "Id": "9a51f3d",
     "FirstName": "Agustina",
     "LastName": "Morales",
@@ -79,7 +79,7 @@
     "IsActive": true
   },
   {
-    "type": "employee",
+    "Type": "Employee",
     "Id": "7b29e4c",
     "FirstName": "Nicolas",
     "LastName": "Castro",
@@ -90,7 +90,7 @@
     "IsActive": true
   },
   {
-    "type": "eventManager",
+    "Type": "EventManager",
     "SalaryBonus": 900,
     "Id": "4d82a6f",
     "FirstName": "Florencia",
@@ -102,7 +102,7 @@
     "IsActive": false
   },
   {
-    "type": "employee",
+    "Type": "Employee",
     "Id": "6c19b5e",
     "FirstName": "Tomas",
     "LastName": "Herrera",
@@ -113,7 +113,7 @@
     "IsActive": true
   },
   {
-    "type": "employee",
+    "Type": "Employee",
     "Id": "2f74d8a",
     "FirstName": "Julieta",
     "LastName": "Silva",
@@ -124,7 +124,7 @@
     "IsActive": true
   },
   {
-    "type": "eventManager",
+    "Type": "EventManager",
     "SalaryBonus": 650,
     "Id": "8e31c7b",
     "FirstName": "Gabriel",
@@ -136,7 +136,7 @@
     "IsActive": true
   },
   {
-    "type": "employee",
+    "Type": "Employee",
     "Id": "5a93e2d",
     "FirstName": "Micaela",
     "LastName": "Benitez",
@@ -147,7 +147,7 @@
     "IsActive": true
   },
   {
-    "type": "employee",
+    "Type": "Employee",
     "Id": "1c67f9a",
     "FirstName": "Bruno",
     "LastName": "Vega",
@@ -158,7 +158,7 @@
     "IsActive": false
   },
   {
-    "type": "eventManager",
+    "Type": "EventManager",
     "SalaryBonus": 800,
     "Id": "3b85d1e",
     "FirstName": "Carolina",
@@ -170,7 +170,7 @@
     "IsActive": true
   },
   {
-    "type": "employee",
+    "Type": "Employee",
     "Id": "f19a4c7",
     "FirstName": "Ignacio",
     "LastName": "Romero",
@@ -181,7 +181,7 @@
     "IsActive": true
   },
   {
-    "type": "employee",
+    "Type": "Employee",
     "Id": "d52e8b6",
     "FirstName": "Milagros",
     "LastName": "Rojas",
@@ -192,7 +192,7 @@
     "IsActive": true
   },
   {
-    "type": "eventManager",
+    "Type": "EventManager",
     "SalaryBonus": 550,
     "Id": "a76c3f2",
     "FirstName": "Emiliano",
@@ -204,7 +204,7 @@
     "IsActive": false
   },
   {
-    "type": "employee",
+    "Type": "Employee",
     "Id": "9d24b7c",
     "FirstName": "Antonella",
     "LastName": "Medina",
@@ -215,7 +215,7 @@
     "IsActive": true
   },
   {
-    "type": "employee",
+    "Type": "Employee",
     "Id": "c61f5a8",
     "FirstName": "Leonardo",
     "LastName": "Dominguez",
