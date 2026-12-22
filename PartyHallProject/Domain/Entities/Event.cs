@@ -27,12 +27,10 @@ public class Event(
     public decimal Deposit { get; private set; } = deposit;
     public EventStatus Status { get; private set; } = status;
     private readonly List<ContractedService> _services = services ?? [];
-
     [JsonInclude] public IReadOnlyList<ContractedService> Services => _services.AsReadOnly();
-
     [JsonIgnore] public decimal TotalAmount => _services.Sum(s => s.SubTotal);
 
-    /**** CONSTRUCTOR ****/
+    /**** CONSTRUCTOR ****/ 
     public Event(Client client, DateOnly date, TimeOnly time, string type, string managerId, decimal deposit)
         : this(Utils.GenerateId(), client, date, time, type, managerId, deposit, EventStatus.Confirmed, [])
     {

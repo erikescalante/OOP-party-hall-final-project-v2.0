@@ -16,7 +16,8 @@ public class VenueManager
     private readonly List<Service> _services;
     private readonly List<Employee> _employees;
     private readonly List<Event> _events;
-
+    
+    /**** CONSTRUCTOR ****/
     public VenueManager(JsonFileManager fileManager, string dataDirectory)
     {
         _fileManager = fileManager;
@@ -31,11 +32,13 @@ public class VenueManager
     }
 
     /**** METHODS ****/
+    
+    // ! Persistence 
     private void SaveServices() => _fileManager.WriteFile(_servicesPath, _services);
     private void SaveEmployees() => _fileManager.WriteFile(_employeesPath, _employees);
     private void SaveEvents() => _fileManager.WriteFile(_eventsPath, _events);
 
-    // Services
+    // ! Services
     public Service AddService(ServiceDto dto)
     {
         throw new NotImplementedException();
@@ -52,7 +55,7 @@ public class VenueManager
     {
         throw new NotImplementedException();
     }
-    public List<Service> GetServices()
+    public IReadOnlyList<Service> GetServices()
     {
         throw new NotImplementedException();
     }
@@ -61,7 +64,7 @@ public class VenueManager
         throw new NotImplementedException();
     }
     
-    // Employees
+    // ! Employees
     public Employee AddEmployee(EmployeeDto dto)
     {
         Employee? employee = _employees.FirstOrDefault(e => 
@@ -98,12 +101,30 @@ public class VenueManager
         SaveEmployees();
         return newEmployee;
     }
+    public Employee? GetEmployee(string id)
+    {
+        return _employees.FirstOrDefault(employee => 
+            string.Equals(employee.Id.Trim(), id.Trim(), StringComparison.OrdinalIgnoreCase));
+    }
+    public IReadOnlyList<Employee> GetEmployees()
+    {
+        return _employees.AsReadOnly();
+    }
+    public IReadOnlyList<EventManager> GetManagers()
+    {
+        List<EventManager> eventManagers = [];
+        foreach (Employee employee in _employees)
+        {
+            if(employee is EventManager ev)
+                eventManagers.Add(ev);
+        }
+
+        return eventManagers.AsReadOnly();
+    }
     public void DeactivateEmployee(string id)
     {
-        Employee? employee = _employees.FirstOrDefault(e => 
-            string.Equals(e.Id.Trim(), id.Trim(), StringComparison.OrdinalIgnoreCase));
-        if (employee is null)
-            throw new KeyNotFoundException($"No employee with ID '{id}' was found.");
+        Employee employee = GetEmployee(id)
+                            ?? throw new KeyNotFoundException($"No employee with ID '{id}' was found.");
 
         if (!employee.IsActive)
             throw new InvalidOperationException($"Employee with ID '{id}' is already inactive.");
@@ -121,10 +142,8 @@ public class VenueManager
     }
     public void ReactivateEmployee(string id)
     {
-        Employee? employee = _employees.FirstOrDefault(e => 
-            string.Equals(e.Id.Trim(), id.Trim(), StringComparison.OrdinalIgnoreCase));
-        if (employee is null)
-            throw new KeyNotFoundException($"No employee with ID '{id}' was found.");
+        Employee employee = GetEmployee(id)
+                            ?? throw new KeyNotFoundException($"No employee with ID '{id}' was found.");
         
         if (employee.IsActive)
             throw new InvalidOperationException($"Employee with ID '{id}' is already active.");
@@ -132,24 +151,12 @@ public class VenueManager
         employee.Activate();
         SaveEmployees();
     }
-    public Employee? GetEmployee(string id)
-    {
-        throw new NotImplementedException();
-    }
-    public List<Employee> GetEmployees()
-    {
-        throw new NotImplementedException();
-    }
-    public List<EventManager> GetManagers()
-    {
-        throw new NotImplementedException();
-    }
     public Service UpdateEmployee(string id, EmployeeDto dto)
     {
         throw new NotImplementedException();
     }
     
-    // Events
+    // ! Events
     public Event BookEvent(EventDto dto)
     {
         throw new NotImplementedException();
@@ -162,11 +169,11 @@ public class VenueManager
     {
         throw new NotImplementedException();
     }
-    public List<Event> GetEvents()
+    public IReadOnlyList<Event> GetEvents()
     {
         throw new NotImplementedException();
     }
-    public List<Event> GetEventsByMonth(int year, int month)
+    public IReadOnlyList<Event> GetEventsByMonth(int year, int month)
     {
         throw new NotImplementedException();
     }
@@ -174,7 +181,7 @@ public class VenueManager
     {
         throw new NotImplementedException();
     }
-    public List<Client> GetClients()
+    public IReadOnlyList<Client> GetClients()
     {
         throw new NotImplementedException();
     }
