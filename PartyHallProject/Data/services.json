@@ -1,9 +1,107 @@
 [
   {
-    "Id": "889636c",
+    "Id": "a83f1c2",
     "Name": "Security",
     "Description": "Access and parking control",
     "IsActive": true,
     "UnitPrice": 200
+  },
+  {
+    "Id": "b72d9e4",
+    "Name": "Catering",
+    "Description": "Food preparation and buffet service",
+    "IsActive": true,
+    "UnitPrice": 1500
+  },
+  {
+    "Id": "c91a5f3",
+    "Name": "Open Bar",
+    "Description": "Unlimited alcoholic and non-alcoholic beverages",
+    "IsActive": true,
+    "UnitPrice": 1200
+  },
+  {
+    "Id": "d64e2b8",
+    "Name": "DJ",
+    "Description": "Professional DJ and music equipment",
+    "IsActive": true,
+    "UnitPrice": 500
+  },
+  {
+    "Id": "e35c7a1",
+    "Name": "Photography",
+    "Description": "Professional event photography",
+    "IsActive": true,
+    "UnitPrice": 800
+  },
+  {
+    "Id": "f18b4d6",
+    "Name": "Videography",
+    "Description": "Event recording and video editing",
+    "IsActive": true,
+    "UnitPrice": 950
+  },
+  {
+    "Id": "a52d8c9",
+    "Name": "Decoration",
+    "Description": "Themed decorations and table arrangements",
+    "IsActive": true,
+    "UnitPrice": 700
+  },
+  {
+    "Id": "b46f1e3",
+    "Name": "Lighting",
+    "Description": "Professional lighting and special effects",
+    "IsActive": true,
+    "UnitPrice": 450
+  },
+  {
+    "Id": "c27a9d5",
+    "Name": "Cleaning",
+    "Description": "Venue cleaning before and after the event",
+    "IsActive": true,
+    "UnitPrice": 300
+  },
+  {
+    "Id": "d83b5f2",
+    "Name": "Waiters",
+    "Description": "Waiter staff for food and beverage service",
+    "IsActive": true,
+    "UnitPrice": 400
+  },
+  {
+    "Id": "e71c3a8",
+    "Name": "Valet Parking",
+    "Description": "Vehicle reception and parking assistance",
+    "IsActive": true,
+    "UnitPrice": 350
+  },
+  {
+    "Id": "f92d6b4",
+    "Name": "Live Music",
+    "Description": "Live musical performance by professional artists",
+    "IsActive": false,
+    "UnitPrice": 1100
+  },
+  {
+    "Id": "a64e8c1",
+    "Name": "Kids Entertainment",
+    "Description": "Recreational activities and entertainment for children",
+    "IsActive": true,
+    "UnitPrice": 600
+  },
+  {
+    "Id": "b39f2d7",
+    "Name": "Dance Floor",
+    "Description": "Dance floor setup and installation",
+    "IsActive": true,
+    "UnitPrice": 550
+  },
+  {
+    "Id": "c85a1e6",
+    "Name": "Special Effects",
+    "Description": "Smoke machines, confetti and special visual effects",
+    "IsActive": false,
+    "UnitPrice": 750
   }
 ]
