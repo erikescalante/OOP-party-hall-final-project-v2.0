@@ -1,0 +1,36 @@
+[
+  {
+    "type": "employee",
+    "Id": "3e89c1a",
+    "FirstName": "Martina",
+    "LastName": "Paz",
+    "Dni": "01234567",
+    "FileNumber": "PH-001",
+    "Salary": 1500,
+    "Job": "Chef",
+    "IsActive": true
+  },
+  {
+    "type": "employee",
+    "Id": "a758274",
+    "FirstName": "Andrés",
+    "LastName": "Lopilato",
+    "Dni": "12345678",
+    "FileNumber": "PH-002",
+    "Salary": 1200,
+    "Job": "Kitchen assistant",
+    "IsActive": true
+  },
+  {
+    "type": "eventManager",
+    "SalaryBonus": 600,
+    "Id": "c16c7c1",
+    "FirstName": "Maria",
+    "LastName": "Fuentes",
+    "Dni": "23456789",
+    "FileNumber": "PH-003",
+    "Salary": 1500,
+    "Job": "Coordinator",
+    "IsActive": true
+  }
+]

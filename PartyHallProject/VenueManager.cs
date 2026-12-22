@@ -59,7 +59,39 @@ public class VenueManager
     // Employees
     public Employee AddEmployee(EmployeeDto dto)
     {
-        throw new NotImplementedException();
+        Employee? employee = _employees.FirstOrDefault(e => 
+            string.Equals(e.Dni.Trim(), dto.Dni.Trim(), StringComparison.OrdinalIgnoreCase) 
+            || string.Equals(e.FileNumber.Trim(), dto.FileNumber.Trim(), StringComparison.OrdinalIgnoreCase));
+        if (employee != null)
+        {
+            throw new InvalidOperationException(employee.IsActive 
+                    ? "There is already an employee with the DNI/FileNumber entered" 
+                    : "There is an inactive employee with the DNI/FileNumber entered"
+                );
+        }   
+
+        Employee newEmployee = dto.SalaryBonus is decimal bonus
+            ? new EventManager(
+                dto.FirstName, 
+                dto.LastName, 
+                dto.Dni, 
+                dto.FileNumber, 
+                dto.Salary, 
+                dto.Job, 
+                bonus
+                )
+            : new Employee(
+                dto.FirstName, 
+                dto.LastName, 
+                dto.Dni, 
+                dto.FileNumber, 
+                dto.Salary, 
+                dto.Job
+                );
+        
+        _employees.Add(newEmployee);
+        SaveEmployees();
+        return newEmployee;
     }
     public void RemoveEmployee(string id)
     {

@@ -26,7 +26,9 @@ public class EventManager(
         isActive)
 {
     /**** FIELDS ****/
-    public decimal SalaryBonus { get; private set; } = salaryBonus;
+    public decimal SalaryBonus { get; private set; } = salaryBonus > 0
+        ? salaryBonus
+        : throw new ArgumentException("The SalaryBonus field cannot be negative.");
     
     /**** CONSTRUCTOR ****/
     public EventManager(string firstName, string lastName, string dni, string fileNumber, decimal salary, string job, decimal salaryBonus) : 

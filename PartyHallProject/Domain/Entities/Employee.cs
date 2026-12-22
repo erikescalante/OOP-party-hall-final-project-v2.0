@@ -22,9 +22,13 @@ public class Employee(
     public string Id { get; private set; } = id;
     public string FirstName { get; private set; } = firstName;
     public string LastName { get; private set; } = lastName;
-    public string Dni { get; private set; } = dni;
+    public string Dni { get; private set; } = dni.Length <= 8
+        ? dni
+        : throw new ArgumentException("The Dni field cannot be more than 8 characters.");
     public string FileNumber { get; private set; } = fileNumber;
-    public decimal Salary { get; private set; } = salary;
+    public decimal Salary { get; private set; } = salary > 0
+        ? salary
+        : throw new ArgumentException("The Salary field cannot be negative.");
     public string Job { get; private set; } = job;
     public bool IsActive { get; private set; } = isActive;
 
@@ -40,7 +44,7 @@ public class Employee(
     public virtual void UpdateInfo(EmployeeDto dto)
     {
         if(GetType() == typeof(Employee) && dto.SalaryBonus != null)
-            throw new InvalidOperationException($"SalaryBonus field ({nameof(dto.SalaryBonus)}) not supported by non-manager employees");
+            throw new InvalidOperationException($"SalaryBonus field not supported by non-manager employees.");
         
         FirstName = dto.FirstName;
         LastName = dto.LastName;
