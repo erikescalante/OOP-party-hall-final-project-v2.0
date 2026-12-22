@@ -1,11 +1,35 @@
+using System.Text.Json.Serialization;
 using PartyHallProject.Domain.DTOs;
+using PartyHallProject.Domain.Helpers;
 
 namespace PartyHallProject.Domain.Entities;
 
-public class EventManager(string firstName, string lastName, string dni, string fileNumber, decimal salary, string job, decimal salaryBonus) : Employee(firstName, lastName, dni, fileNumber, salary, job)
+[method: JsonConstructor]
+public class EventManager(
+    string id,
+    string firstName, 
+    string lastName, 
+    string dni, 
+    string fileNumber, 
+    decimal salary, 
+    string job,
+    bool isActive,
+    decimal salaryBonus) : 
+    Employee(
+        id,
+        firstName, 
+        lastName, 
+        dni, 
+        fileNumber, 
+        salary, 
+        job,
+        isActive)
 {
     /**** FIELDS ****/
     public decimal SalaryBonus { get; private set; } = salaryBonus;
+    
+    /**** CONSTRUCTOR ****/
+    public EventManager(string firstName, string lastName, string dni, string fileNumber, decimal salary, string job, decimal salaryBonus) : this(Utils.GenerateId(), firstName, lastName, dni, fileNumber, salary, job, true, salaryBonus) {}
     
     /**** METHODS ****/
     public override decimal GetTotalSalary() => Salary + SalaryBonus;

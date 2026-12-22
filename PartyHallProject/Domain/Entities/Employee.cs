@@ -1,19 +1,35 @@
+using System.Text.Json.Serialization;
 using PartyHallProject.Domain.DTOs;
 using PartyHallProject.Domain.Helpers;
 
 namespace PartyHallProject.Domain.Entities;
 
-public class Employee(string firstName, string lastName, string dni, string fileNumber, decimal salary, string job)
+[JsonPolymorphic(TypeDiscriminatorPropertyName = "type")]
+[JsonDerivedType(typeof(Employee), "employee")]
+[JsonDerivedType(typeof(EventManager), "eventManager")]
+[method: JsonConstructor]
+public class Employee(
+    string id,
+    string firstName,
+    string lastName,
+    string dni,
+    string fileNumber,
+    decimal salary,
+    string job,
+    bool isActive)
 {
     /**** FIELDS ****/
-    public string Id { get; private set; } = Utils.GenerateId();
+    public string Id { get; private set; } = id;
     public string FirstName { get; private set; } = firstName;
     public string LastName { get; private set; } = lastName;
     public string Dni { get; private set; } = dni;
     public string FileNumber { get; private set; } = fileNumber;
     public decimal Salary { get; private set; } = salary;
     public string Job { get; private set; } = job;
-    public bool IsActive { get; private set; } = true;
+    public bool IsActive { get; private set; } = isActive;
+
+    /**** CONSTRUCTOR ****/
+    public Employee(string firstName, string lastName, string dni, string fileNumber, decimal salary, string job) : this(Utils.GenerateId(), firstName, lastName, dni, fileNumber, salary, job, true) {}
 
     /**** METHODS ****/
     public void Activate() => IsActive = true;
