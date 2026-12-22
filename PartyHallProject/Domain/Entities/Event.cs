@@ -39,8 +39,16 @@ public class Event(
     }
 
     /**** METHODS ****/
-    public void MarkAsConfirmed() => Status = EventStatus.Confirmed;
-    public void MarkAsCancelled() => Status = EventStatus.Cancelled;
+    public void MarkAsConfirmed()
+    {
+        if (Status == EventStatus.Confirmed) throw new InvalidOperationException("Event already marked as Confirmed");
+        Status = EventStatus.Confirmed;
+    }
+    public void MarkAsCancelled()
+    {
+        if (Status == EventStatus.Cancelled) throw new InvalidOperationException("Event already marked as Cancelled");
+        Status = EventStatus.Cancelled;
+    }
     public void AddService(ContractedService service) => _services.Add(service);
 
     public void RemoveService(string serviceId)
