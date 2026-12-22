@@ -1,0 +1,9 @@
+[
+  {
+    "Id": "889636c",
+    "Name": "Security",
+    "Description": "Access and parking control",
+    "IsActive": true,
+    "UnitPrice": 200
+  }
+]

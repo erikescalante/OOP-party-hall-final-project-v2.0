@@ -16,8 +16,12 @@ public class Service(
     public string Id { get; private set; } = id;
     public string Name { get; private set; } = name;
     public string Description { get; private set; } = description;
-    public decimal UnitPrice { get; private set; } = unitPrice;
     public bool IsActive { get; private set; } = isActive;
+    public decimal UnitPrice
+    {
+        get;
+        private set => field = ValidateNonNegative(value);
+    } = ValidateNonNegative(unitPrice);
 
     /**** CONSTRUCTOR ****/
     public Service(string name, string description, decimal unitPrice) :
@@ -28,8 +32,15 @@ public class Service(
     public void Deactivate() => IsActive = false;
     public void UpdateDetails(ServiceDto dto)
     {
+        ValidateNonNegative(dto.UnitPrice);
+        
         Name = dto.Name;
         Description = dto.Description;
         UnitPrice = dto.UnitPrice;
     }
+    // ! Validation
+    private static decimal ValidateNonNegative(decimal value)
+        => value < 0
+            ? throw new ArgumentException($"UnitValue field cannot be negative.")
+            : value;
 }

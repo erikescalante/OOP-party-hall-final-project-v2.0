@@ -41,8 +41,28 @@ public class VenueManager
     // ! Services
     public Service AddService(ServiceDto dto)
     {
-        throw new NotImplementedException();
+        Service? service = _services.FirstOrDefault(s =>
+            string.Equals(s.Name.Trim(), dto.Name.Trim(), StringComparison.OrdinalIgnoreCase));
+        
+        if (service != null)
+        {
+            throw new InvalidOperationException(service.IsActive 
+                ? $"Service with name '{service.Name}' already exists." 
+                : $"Service with name '{service.Name}' already exists and is marked as inactive."
+            );
+        }
+
+        var newService = new Service(
+            dto.Name,
+            dto.Description,
+            dto.UnitPrice
+            );
+        
+        _services.Add(newService);
+        SaveServices();
+        return newService;
     }
+
     public void DeactivateService(string id)
     {
         throw new NotImplementedException();
@@ -73,8 +93,8 @@ public class VenueManager
         if (employee != null)
         {
             throw new InvalidOperationException(employee.IsActive 
-                    ? "There is already an employee with the DNI/FileNumber entered" 
-                    : "There is an inactive employee with the DNI/FileNumber entered"
+                    ? "There is already an employee with the DNI/FileNumber entered." 
+                    : "There is an inactive employee with the DNI/FileNumber entered."
                 );
         }   
 
@@ -151,7 +171,7 @@ public class VenueManager
                             ?? throw new KeyNotFoundException($"No employee with ID '{id}' was found.");
 
         if (!employee.IsActive)
-            throw new InvalidOperationException($"Employee with ID '{id}' is inactive. Activate them before updating");
+            throw new InvalidOperationException($"Employee with ID '{id}' is inactive. Activate them before updating.");
         
         bool conflict = _employees.Any(e =>
             e.Id != employee.Id &&
@@ -161,7 +181,7 @@ public class VenueManager
         if (conflict)
             throw new InvalidOperationException("Another employee already has the DNI or FileNumber entered.");
         
-        employee.UpdateInfo(dto);
+        employee.UpdateInfo(dto); 
         SaveEmployees();
         return employee;
     }
