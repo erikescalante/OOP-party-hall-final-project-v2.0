@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace PartyHallProject.Domain.Entities;
 
 public record ContractedService(
@@ -7,6 +9,7 @@ public record ContractedService(
     int Quantity
     )
 {
+    [JsonIgnore]
     public decimal SubTotal => Quantity * UnitPrice;
     
     public static ContractedService FromService(Service service, int quantity)

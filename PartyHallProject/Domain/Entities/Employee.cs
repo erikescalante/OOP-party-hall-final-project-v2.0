@@ -29,7 +29,8 @@ public class Employee(
     public bool IsActive { get; private set; } = isActive;
 
     /**** CONSTRUCTOR ****/
-    public Employee(string firstName, string lastName, string dni, string fileNumber, decimal salary, string job) : this(Utils.GenerateId(), firstName, lastName, dni, fileNumber, salary, job, true) {}
+    public Employee(string firstName, string lastName, string dni, string fileNumber, decimal salary, string job) : 
+        this(Utils.GenerateId(), firstName, lastName, dni, fileNumber, salary, job, true) {}
 
     /**** METHODS ****/
     public void Activate() => IsActive = true;
@@ -38,6 +39,9 @@ public class Employee(
 
     public virtual void UpdateInfo(EmployeeDto employeeDto)
     {
+        if(GetType() == typeof(Employee) && employeeDto.SalaryBonus != null)
+            throw new InvalidOperationException($"SalaryBonus field ({nameof(employeeDto.SalaryBonus)}) not supported by non-manager employees");
+        
         FirstName = employeeDto.FirstName;
         LastName = employeeDto.LastName;
         Dni = employeeDto.Dni;

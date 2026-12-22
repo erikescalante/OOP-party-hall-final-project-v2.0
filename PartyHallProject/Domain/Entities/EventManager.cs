@@ -29,15 +29,16 @@ public class EventManager(
     public decimal SalaryBonus { get; private set; } = salaryBonus;
     
     /**** CONSTRUCTOR ****/
-    public EventManager(string firstName, string lastName, string dni, string fileNumber, decimal salary, string job, decimal salaryBonus) : this(Utils.GenerateId(), firstName, lastName, dni, fileNumber, salary, job, true, salaryBonus) {}
+    public EventManager(string firstName, string lastName, string dni, string fileNumber, decimal salary, string job, decimal salaryBonus) : 
+        this(Utils.GenerateId(), firstName, lastName, dni, fileNumber, salary, job, true, salaryBonus) {}
     
     /**** METHODS ****/
     public override decimal GetTotalSalary() => Salary + SalaryBonus;
 
     public override void UpdateInfo(EmployeeDto employeeDto)
     {
-        decimal newBonus = employeeDto.SalaryBonus ?? 
-                           throw new NullReferenceException("Salary bonus cannot be null");
+        decimal newBonus = employeeDto.SalaryBonus 
+                           ?? throw new InvalidOperationException("Salary bonus cannot be null for an event manager.");
         
         base.UpdateInfo(employeeDto);
         SalaryBonus = newBonus;
