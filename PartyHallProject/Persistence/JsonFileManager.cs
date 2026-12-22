@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace PartyHallProject.Persistence;
 
@@ -6,10 +7,19 @@ public class JsonFileManager
 {
     /**** FIELDS ****/
     private static readonly JsonSerializerOptions OptionsWrite =
-        new() { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+        new()
+        {
+            WriteIndented = true, 
+            Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping, 
+            Converters = { new JsonStringEnumConverter() }
+        };
     
     private static readonly JsonSerializerOptions OptionsRead =
-        new() { PropertyNameCaseInsensitive = true };
+        new()
+        {
+            PropertyNameCaseInsensitive = true, 
+            Converters = { new JsonStringEnumConverter() }
+        };
     
     /**** METHODS ****/
     public void WriteFile<T>(string path, List<T> data)
