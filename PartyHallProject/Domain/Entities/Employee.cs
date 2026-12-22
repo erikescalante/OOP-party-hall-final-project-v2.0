@@ -22,13 +22,17 @@ public class Employee(
     public string Id { get; private set; } = id;
     public string FirstName { get; private set; } = firstName;
     public string LastName { get; private set; } = lastName;
-    public string Dni { get; private set; } = dni.Length <= 8
-        ? dni
-        : throw new ArgumentException("Dni field cannot be more than 8 characters.");
+    public string Dni
+    {
+        get;
+        private set => field = ValidateDni(value);
+    } = ValidateDni(dni);
     public string FileNumber { get; private set; } = fileNumber;
-    public decimal Salary { get; private set; } = salary > 0
-        ? salary
-        : throw new ArgumentException("Salary field cannot be negative.");
+    public decimal Salary
+    {
+        get;
+        private set => field = ValidateNonNegative(value, "Salary");
+    } = ValidateNonNegative(salary, "Salary");
     public string Job { get; private set; } = job;
     public bool IsActive { get; private set; } = isActive;
 
@@ -43,6 +47,9 @@ public class Employee(
 
     public virtual void UpdateInfo(EmployeeDto dto)
     {
+        ValidateNonNegative(dto.Salary, "Salary");
+        ValidateDni(dto.Dni);
+        
         if(GetType() == typeof(Employee) && dto.SalaryBonus != null)
             throw new InvalidOperationException($"SalaryBonus field not supported by non-manager employees.");
         
@@ -59,4 +66,15 @@ public class Employee(
         string status = IsActive ? "Active" : "Inactive";
         return $"[{FileNumber}] ID: {Id} | DNI: {Dni} | {LastName}, {FirstName} | {Job} | Salary: ${GetTotalSalary():N2} ({status})";
     }
+    
+    // ! Validation methods
+    protected static decimal ValidateNonNegative(decimal value, string fieldName)
+        => value < 0
+            ? throw new ArgumentException($"{fieldName} field cannot be negative.")
+            : value;
+    
+    protected static string ValidateDni(string value)
+        => string.IsNullOrWhiteSpace(value) || value.Length > 8
+            ? throw new ArgumentException("DNI field cannot be empty or exceed 8 characters.")
+            : value;
 }

@@ -110,16 +110,10 @@ public class VenueManager
     {
         return _employees.AsReadOnly();
     }
+
     public IReadOnlyList<EventManager> GetManagers()
     {
-        List<EventManager> eventManagers = [];
-        foreach (Employee employee in _employees)
-        {
-            if(employee is EventManager ev)
-                eventManagers.Add(ev);
-        }
-
-        return eventManagers.AsReadOnly();
+         return _employees.OfType<EventManager>().ToList().AsReadOnly();
     }
     public void DeactivateEmployee(string id)
     {

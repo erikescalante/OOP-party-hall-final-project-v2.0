@@ -26,9 +26,11 @@ public class EventManager(
         isActive)
 {
     /**** FIELDS ****/
-    public decimal SalaryBonus { get; private set; } = salaryBonus > 0
-        ? salaryBonus
-        : throw new ArgumentException("SalaryBonus field cannot be negative.");
+    public decimal SalaryBonus
+    {
+        get;
+        private set => field = ValidateNonNegative(value, "SalaryBonus");
+    } = ValidateNonNegative(salaryBonus, "SalaryBonus");
     
     /**** CONSTRUCTOR ****/
     public EventManager(string firstName, string lastName, string dni, string fileNumber, decimal salary, string job, decimal salaryBonus) : 
@@ -41,6 +43,8 @@ public class EventManager(
     {
         decimal newBonus = dto.SalaryBonus 
                            ?? throw new InvalidOperationException("Salary bonus cannot be null for an event manager.");
+        
+        ValidateNonNegative(newBonus, "Salary Bonus");
         
         base.UpdateInfo(dto);
         SalaryBonus = newBonus;
