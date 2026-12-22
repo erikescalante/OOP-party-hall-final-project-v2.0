@@ -35,7 +35,7 @@ public class VenueManager
     private void SaveEvents() => _fileManager.WriteFile(_eventsPath, _events);
 
     // Services
-    public void AddService(ServiceDto dto)
+    public Service AddService(ServiceDto dto)
     {
         throw new NotImplementedException();
     }
@@ -51,9 +51,13 @@ public class VenueManager
     {
         throw new NotImplementedException();
     }
+    public Service UpdateService(string id, ServiceDto dto)
+    {
+        throw new NotImplementedException();
+    }
     
     // Employees
-    public void AddEmployee(EmployeeDto dto)
+    public Employee AddEmployee(EmployeeDto dto)
     {
         throw new NotImplementedException();
     }
@@ -70,6 +74,10 @@ public class VenueManager
         throw new NotImplementedException();
     }
     public List<EventManager> GetManagers()
+    {
+        throw new NotImplementedException();
+    }
+    public Service UpdateEmployee(string id, EmployeeDto dto)
     {
         throw new NotImplementedException();
     }
@@ -92,6 +100,10 @@ public class VenueManager
         throw new NotImplementedException();
     }
     public List<Event> GetEventsByMonth(int year, int month)
+    {
+        throw new NotImplementedException();
+    }
+    public Service UpdateEvent(string id, EventDto dto)
     {
         throw new NotImplementedException();
     }

@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Page-1" id="qrnwC-Ga7CVBpq9XE1yI">
-    <mxGraphModel dx="658" dy="762" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="547" dy="701" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -38,7 +38,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="jI23Z3imOSvtpylzLS-8-1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#B0A4FF;strokeColor=#56517e;strokeWidth=2;fontColor=#312D47;" value="VenueManager" vertex="1">
-          <mxGeometry height="433" width="453" x="661" y="-331" as="geometry">
+          <mxGeometry height="467" width="453" x="661" y="-331" as="geometry">
             <mxRectangle height="30" width="90" x="160" y="110" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
@@ -48,8 +48,8 @@
         <mxCell id="jI23Z3imOSvtpylzLS-8-3" parent="jI23Z3imOSvtpylzLS-8-1" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
           <mxGeometry height="8" width="453" y="141" as="geometry" />
         </mxCell>
-        <mxCell id="jI23Z3imOSvtpylzLS-8-4" parent="jI23Z3imOSvtpylzLS-8-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#312D47;" value="&lt;div&gt;- SaveServices() : void&lt;/div&gt;&lt;div&gt;- SaveEmployees() : void&lt;/div&gt;&lt;div&gt;- SaveEvents() : void&lt;/div&gt;+ AddService(...) : Service&lt;div&gt;+ RemoveService(string id) : void&lt;/div&gt;&lt;div&gt;+ GetService(string id) : Service?&lt;/div&gt;&lt;div&gt;+ GetServices() : List&amp;lt;Service&amp;gt;&lt;/div&gt;&lt;div&gt;+ AddEmployee(...) : Employee&lt;/div&gt;&lt;div&gt;+ RemoveEmployee(string id) : void&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;+ GetEmployee(string id) : Employee?&lt;/div&gt;&lt;div&gt;+ GetEmployees() : List&amp;lt;Employee&amp;gt;&lt;/div&gt;&lt;div&gt;+ GetManagers() : List&amp;lt;EventManager&amp;gt;&lt;/div&gt;&lt;div&gt;+ BookEvent(...) : Event&lt;/div&gt;&lt;div&gt;+ CancelEvent(string id, DateOnly cancellationDate) : CancellationSummary&lt;/div&gt;&lt;div&gt;+ GetEvent(string id) : Event?&lt;/div&gt;&lt;div&gt;+ GetEvents() : List&amp;lt;Event&amp;gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;+ GetEventsByMonth(int year, int month) : List&amp;lt;Event&amp;gt;&lt;/div&gt;&lt;div&gt;+ GetClients() : List&amp;lt;Client&amp;gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="284" width="453" y="149" as="geometry" />
+        <mxCell id="jI23Z3imOSvtpylzLS-8-4" parent="jI23Z3imOSvtpylzLS-8-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#312D47;" value="&lt;div&gt;- SaveServices() : void&lt;/div&gt;&lt;div&gt;- SaveEmployees() : void&lt;/div&gt;&lt;div&gt;- SaveEvents() : void&lt;/div&gt;+ AddService(...) : Service&lt;div&gt;+ RemoveService(string id) : void&lt;/div&gt;&lt;div&gt;+ GetService(string id) : Service?&lt;/div&gt;&lt;div&gt;+ GetServices() : List&amp;lt;Service&amp;gt;&lt;/div&gt;&lt;div&gt;+ UpdateService(string id, ServiceDto dto) : Service&lt;/div&gt;&lt;div&gt;+ AddEmployee(...) : Employee&lt;/div&gt;&lt;div&gt;+ RemoveEmployee(string id) : void&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;+ GetEmployee(string id) : Employee?&lt;/div&gt;&lt;div&gt;+ GetEmployees() : List&amp;lt;Employee&amp;gt;&lt;/div&gt;&lt;div&gt;+ GetManagers() : List&amp;lt;EventManager&amp;gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;+ UpdateEmployee(string id, EmployeeDto dto) : Employee&lt;/div&gt;&lt;/div&gt;&lt;div&gt;+ BookEvent(...) : Event&lt;/div&gt;&lt;div&gt;+ CancelEvent(string id, DateOnly cancellationDate) : CancellationSummary&lt;/div&gt;&lt;div&gt;+ GetEvent(string id) : Event?&lt;/div&gt;&lt;div&gt;+ GetEvents() : List&amp;lt;Event&amp;gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;+ GetEventsByMonth(int year, int month) : List&amp;lt;Event&amp;gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;+ UpdateEvent(string id, EventDto dto) : Event&lt;/div&gt;&lt;/div&gt;&lt;div&gt;+ GetClients() : List&amp;lt;Client&amp;gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="318" width="453" y="149" as="geometry" />
         </mxCell>
         <mxCell id="jI23Z3imOSvtpylzLS-8-43" edge="1" parent="1" source="jI23Z3imOSvtpylzLS-8-5" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;strokeColor=default;strokeWidth=2;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;startArrow=diamond;startFill=1;startSize=10;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="jI23Z3imOSvtpylzLS-8-21">
           <mxGeometry relative="1" x="0.2158" as="geometry">
@@ -114,7 +114,7 @@
           <mxGeometry height="69" width="240" y="157" as="geometry" />
         </mxCell>
         <mxCell id="jI23Z3imOSvtpylzLS-8-17" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#B0A4FF;strokeColor=#56517e;strokeWidth=2;fontColor=#312D47;" value="Service" vertex="1">
-          <mxGeometry height="172" width="305" x="1218.5" y="-119" as="geometry">
+          <mxGeometry height="172" width="305" x="1218.5" y="-107" as="geometry">
             <mxRectangle height="30" width="90" x="160" y="110" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
@@ -165,7 +165,7 @@
           <mxGeometry height="20" width="30" x="616" y="-161" as="geometry" />
         </mxCell>
         <mxCell id="jI23Z3imOSvtpylzLS-8-47" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="0..*" vertex="1">
-          <mxGeometry height="20" width="30" x="1188.5" y="-96" as="geometry" />
+          <mxGeometry height="20" width="30" x="1187" y="-84" as="geometry" />
         </mxCell>
         <mxCell id="jI23Z3imOSvtpylzLS-8-50" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="0..*" vertex="1">
           <mxGeometry height="20" width="30" x="511" y="-284" as="geometry" />
@@ -177,10 +177,10 @@
           <mxGeometry height="20" width="30" x="538" y="92" as="geometry" />
         </mxCell>
         <mxCell id="jI23Z3imOSvtpylzLS-8-53" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
-          <mxGeometry height="20" width="30" x="1128" y="-96" as="geometry" />
+          <mxGeometry height="20" width="30" x="1129" y="-84" as="geometry" />
         </mxCell>
         <mxCell id="fSCApH4CVAc1uY8IFrUU-1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#B0A4FF;strokeColor=#56517e;strokeWidth=2;fontColor=#312D47;" value="&amp;lt;&amp;lt;Enum&amp;gt;&amp;gt;&lt;div&gt;EventStatus&lt;/div&gt;" vertex="1">
-          <mxGeometry height="106" width="95" x="738.5" y="131" as="geometry">
+          <mxGeometry height="106" width="95" x="738.5" y="168" as="geometry">
             <mxRectangle height="30" width="90" x="160" y="110" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
@@ -193,10 +193,11 @@
         <mxCell id="fSCApH4CVAc1uY8IFrUU-4" parent="fSCApH4CVAc1uY8IFrUU-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#312D47;" value="&lt;div&gt;&amp;nbsp;&lt;/div&gt;" vertex="1">
           <mxGeometry height="18" width="95" y="88" as="geometry" />
         </mxCell>
-        <mxCell id="fSCApH4CVAc1uY8IFrUU-10" edge="1" parent="1" source="jI23Z3imOSvtpylzLS-8-6" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.25;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=2;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;startArrow=diamond;startFill=1;startSize=10;exitX=1;exitY=0.28;exitDx=0;exitDy=0;exitPerimeter=0;" target="fSCApH4CVAc1uY8IFrUU-1">
+        <mxCell id="fSCApH4CVAc1uY8IFrUU-10" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.25;entryDx=0;entryDy=0;strokeColor=default;strokeWidth=2;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;startArrow=diamond;startFill=1;startSize=10;exitX=1;exitY=0.28;exitDx=0;exitDy=0;exitPerimeter=0;">
           <mxGeometry relative="1" x="0.3099" as="geometry">
             <Array as="points" />
-            <mxPoint x="624.41" y="168.92" as="sourcePoint" />
+            <mxPoint x="538.0000000000001" y="190" as="sourcePoint" />
+            <mxPoint x="738.5" y="190.5" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="fSCApH4CVAc1uY8IFrUU-17" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
@@ -206,7 +207,7 @@
           <mxGeometry height="20" width="30" x="1188.5" y="-301" as="geometry" />
         </mxCell>
         <mxCell id="fSCApH4CVAc1uY8IFrUU-19" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#B0A4FF;strokeColor=#56517e;strokeWidth=2;fontColor=#312D47;" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;div&gt;ContractedService&lt;/div&gt;" vertex="1">
-          <mxGeometry height="171" width="250" x="661" y="290" as="geometry">
+          <mxGeometry height="171" width="250" x="661" y="306" as="geometry">
             <mxRectangle height="30" width="90" x="160" y="110" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
@@ -220,13 +221,13 @@
           <mxGeometry height="38" width="250" y="133" as="geometry" />
         </mxCell>
         <mxCell id="fSCApH4CVAc1uY8IFrUU-24" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1..*" vertex="1">
-          <mxGeometry height="20" width="30" x="631" y="353" as="geometry" />
+          <mxGeometry height="20" width="30" x="631" y="366" as="geometry" />
         </mxCell>
         <mxCell id="fSCApH4CVAc1uY8IFrUU-25" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="1" vertex="1">
           <mxGeometry height="20" width="30" x="552" y="280" as="geometry" />
         </mxCell>
         <mxCell id="fSCApH4CVAc1uY8IFrUU-28" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#B0A4FF;strokeColor=#56517e;strokeWidth=2;fontColor=#312D47;" value="&amp;lt;&amp;lt;Record&amp;gt;&amp;gt;&lt;div&gt;CancellationSummary&lt;/div&gt;" vertex="1">
-          <mxGeometry height="131" width="177" x="1128" y="165.5" as="geometry">
+          <mxGeometry height="131" width="177" x="1144" y="197" as="geometry">
             <mxRectangle height="30" width="90" x="160" y="110" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
@@ -240,7 +241,7 @@
           <mxGeometry height="18" width="177" y="113" as="geometry" />
         </mxCell>
         <mxCell id="fSCApH4CVAc1uY8IFrUU-33" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;returns&lt;/font&gt;" vertex="1">
-          <mxGeometry height="30" width="61" x="950" y="157" as="geometry" />
+          <mxGeometry height="30" width="61" x="965" y="186" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
