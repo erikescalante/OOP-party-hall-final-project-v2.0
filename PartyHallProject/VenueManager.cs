@@ -1,3 +1,4 @@
+using PartyHallProject.Domain.DTOs;
 using PartyHallProject.Domain.Entities;
 using PartyHallProject.Persistence;
 
@@ -34,15 +35,15 @@ public class VenueManager
     private void SaveEvents() => _fileManager.WriteFile(_eventsPath, _events);
 
     // Services
-    public void AddService()
+    public void AddService(ServiceDto dto)
     {
         throw new NotImplementedException();
     }
-    public void RemoveService(string serviceId)
+    public void RemoveService(string id)
     {
         throw new NotImplementedException();
     }
-    public Service? GetService(string serviceId)
+    public Service? GetService(string id)
     {
         throw new NotImplementedException();
     }
@@ -52,15 +53,15 @@ public class VenueManager
     }
     
     // Employees
-    public void AddEmployee()
+    public void AddEmployee(EmployeeDto dto)
     {
         throw new NotImplementedException();
     }
-    public void RemoveEmployee(string employeeId)
+    public void RemoveEmployee(string id)
     {
         throw new NotImplementedException();
     }
-    public Employee? GetEmployee(string employeeId)
+    public Employee? GetEmployee(string id)
     {
         throw new NotImplementedException();
     }
@@ -74,15 +75,15 @@ public class VenueManager
     }
     
     // Events
-    public Event BookEvent()
+    public Event BookEvent(EventDto dto)
     {
         throw new NotImplementedException();
     }
-    public CancellationSummary CancelEvent(string eventId, DateOnly cancellationDate)
+    public CancellationSummary CancelEvent(string id, DateOnly cancellationDate)
     {
         throw new NotImplementedException();
     }
-    public Event? GetEvent(string eventId)
+    public Event? GetEvent(string id)
     {
         throw new NotImplementedException();
     }

@@ -52,13 +52,13 @@ public class Event(
         _services.Remove(service);
     }
 
-    public void UpdateDetails(EventDto eventDto)
+    public void UpdateDetails(EventDto dto)
     {
-        Client = eventDto.Client;
-        Date = eventDto.Date;
-        Time = eventDto.Time;
-        Type = eventDto.Type;
-        ManagerId = eventDto.ManagerId;
-        Deposit = eventDto.Deposit;
+        Client = dto.Client;
+        Date = dto.Date;
+        Time = dto.Time;
+        Type = dto.Type;
+        ManagerId = dto.ManagerId;
+        Deposit = dto.Deposit;
     }
 }

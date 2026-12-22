@@ -26,10 +26,10 @@ public class Service(
     /**** METHODS ****/
     public void Activate() => IsActive = true;
     public void Deactivate() => IsActive = false;
-    public void UpdateDetails(ServiceDto serviceDto)
+    public void UpdateDetails(ServiceDto dto)
     {
-        Name = serviceDto.Name;
-        Description = serviceDto.Description;
-        UnitPrice = serviceDto.UnitPrice;
+        Name = dto.Name;
+        Description = dto.Description;
+        UnitPrice = dto.UnitPrice;
     }
 }

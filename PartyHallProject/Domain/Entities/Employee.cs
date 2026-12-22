@@ -37,16 +37,16 @@ public class Employee(
     public void Deactivate() => IsActive = false;
     public virtual decimal GetTotalSalary() => Salary;
 
-    public virtual void UpdateInfo(EmployeeDto employeeDto)
+    public virtual void UpdateInfo(EmployeeDto dto)
     {
-        if(GetType() == typeof(Employee) && employeeDto.SalaryBonus != null)
-            throw new InvalidOperationException($"SalaryBonus field ({nameof(employeeDto.SalaryBonus)}) not supported by non-manager employees");
+        if(GetType() == typeof(Employee) && dto.SalaryBonus != null)
+            throw new InvalidOperationException($"SalaryBonus field ({nameof(dto.SalaryBonus)}) not supported by non-manager employees");
         
-        FirstName = employeeDto.FirstName;
-        LastName = employeeDto.LastName;
-        Dni = employeeDto.Dni;
-        FileNumber = employeeDto.FileNumber;
-        Salary = employeeDto.Salary;
-        Job = employeeDto.Job;
+        FirstName = dto.FirstName;
+        LastName = dto.LastName;
+        Dni = dto.Dni;
+        FileNumber = dto.FileNumber;
+        Salary = dto.Salary;
+        Job = dto.Job;
     }
 }

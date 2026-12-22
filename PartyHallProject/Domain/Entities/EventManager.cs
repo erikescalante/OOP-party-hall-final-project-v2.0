@@ -35,12 +35,12 @@ public class EventManager(
     /**** METHODS ****/
     public override decimal GetTotalSalary() => Salary + SalaryBonus;
 
-    public override void UpdateInfo(EmployeeDto employeeDto)
+    public override void UpdateInfo(EmployeeDto dto)
     {
-        decimal newBonus = employeeDto.SalaryBonus 
+        decimal newBonus = dto.SalaryBonus 
                            ?? throw new InvalidOperationException("Salary bonus cannot be null for an event manager.");
         
-        base.UpdateInfo(employeeDto);
+        base.UpdateInfo(dto);
         SalaryBonus = newBonus;
     }
 }
