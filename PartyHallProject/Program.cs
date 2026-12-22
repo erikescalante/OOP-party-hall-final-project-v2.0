@@ -14,8 +14,11 @@ public static class Program
             );
 
         
-        venueManager.AddService(
-            new ServiceDto("Security", "Access and parking control", 200m)
-        );
+        // venueManager.AddService(
+        //     new ServiceDto("Security", "Access and parking control", 200m)
+        // );
+
+        IReadOnlyList<Service> services = venueManager.GetServices();
+        foreach (Service s in services) Console.WriteLine(s);
     }
 }

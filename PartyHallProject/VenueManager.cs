@@ -62,20 +62,20 @@ public class VenueManager
         SaveServices();
         return newService;
     }
-
+    public Service? GetService(string id)
+    {
+        return _services.FirstOrDefault(service => 
+            string.Equals(service.Id.Trim(), id.Trim(), StringComparison.OrdinalIgnoreCase));
+    }
+    public IReadOnlyList<Service> GetServices()
+    {
+        return _services.AsReadOnly();
+    }
     public void DeactivateService(string id)
     {
         throw new NotImplementedException();
     }
     public void ReactivateService(string id)
-    {
-        throw new NotImplementedException();
-    }
-    public Service? GetService(string id)
-    {
-        throw new NotImplementedException();
-    }
-    public IReadOnlyList<Service> GetServices()
     {
         throw new NotImplementedException();
     }

@@ -38,6 +38,12 @@ public class Service(
         Description = dto.Description;
         UnitPrice = dto.UnitPrice;
     }
+    
+    public override string ToString()
+    { 
+        string status = IsActive ? "Active" : "Inactive";
+        return $"ID: {Id} | Name: {Name} | Description: {Description} | Unit Price: ${UnitPrice:N2} ({status})";
+    }
     // ! Validation
     private static decimal ValidateNonNegative(decimal value)
         => value < 0
