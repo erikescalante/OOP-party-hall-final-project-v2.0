@@ -40,7 +40,11 @@ public class VenueManager
     {
         throw new NotImplementedException();
     }
-    public void RemoveService(string id)
+    public void DeactivateService(string id)
+    {
+        throw new NotImplementedException();
+    }
+    public void ReactivateService(string id)
     {
         throw new NotImplementedException();
     }
@@ -117,7 +121,16 @@ public class VenueManager
     }
     public void ReactivateEmployee(string id)
     {
+        Employee? employee = _employees.FirstOrDefault(e => 
+            string.Equals(e.Id.Trim(), id.Trim(), StringComparison.OrdinalIgnoreCase));
+        if (employee is null)
+            throw new KeyNotFoundException($"No employee with ID '{id}' was found.");
         
+        if (employee.IsActive)
+            throw new InvalidOperationException($"Employee with ID '{id}' is already active.");
+        
+        employee.Activate();
+        SaveEmployees();
     }
     public Employee? GetEmployee(string id)
     {
