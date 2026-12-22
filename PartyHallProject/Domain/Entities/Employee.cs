@@ -57,6 +57,6 @@ public class Employee(
     public override string ToString()
     {
         string status = IsActive ? "Active" : "Inactive";
-        return $"[{FileNumber}] ID: {id} | DNI: {dni} | {LastName}, {FirstName} | {Job} | Salary: ${GetTotalSalary():N2} ({status})";
+        return $"[{FileNumber}] ID: {Id} | DNI: {Dni} | {LastName}, {FirstName} | {Job} | Salary: ${GetTotalSalary():N2} ({status})";
     }
 }

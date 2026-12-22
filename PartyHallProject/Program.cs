@@ -28,12 +28,23 @@ public static class Program
         // venueManager.DeactivateEmployee("b73c9d2");
 
         IReadOnlyList<Employee> employees = venueManager.GetEmployees();
-        foreach (Employee e in employees)
-        {
-            Console.WriteLine(e); 
-        }
-        
+        // foreach (Employee e in employees)
+        // {
+        //     Console.WriteLine(e); 
+        // }
+        //
         Employee employee = venueManager.GetEmployee(employees[0].Id)!;
-        Console.WriteLine(employee); 
+        // Console.WriteLine(employee); 
+        
+        venueManager.UpdateEmployee( employee.Id, 
+        new EmployeeDto(
+            FirstName: "Luciano",
+            LastName: "Fernandez",
+            Dni: "30124567",
+            FileNumber: "PH-001",
+            Salary: 1800,
+            Job: "Receptionist"
+            )
+        );
     }
 }

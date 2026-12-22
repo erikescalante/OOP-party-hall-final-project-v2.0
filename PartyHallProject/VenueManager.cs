@@ -151,9 +151,25 @@ public class VenueManager
         employee.Activate();
         SaveEmployees();
     }
-    public Service UpdateEmployee(string id, EmployeeDto dto)
+    public Employee UpdateEmployee(string id, EmployeeDto dto)
     {
-        throw new NotImplementedException();
+        Employee employee = GetEmployee(id)
+                            ?? throw new KeyNotFoundException($"No employee with ID '{id}' was found.");
+
+        if (!employee.IsActive)
+            throw new InvalidOperationException($"Employee with ID '{id}' is inactive. Activate them before updating");
+        
+        bool conflict = _employees.Any(e =>
+            e.Id != employee.Id &&
+            (string.Equals(e.Dni.Trim(), dto.Dni.Trim(), StringComparison.OrdinalIgnoreCase) ||
+             string.Equals(e.FileNumber.Trim(), dto.FileNumber.Trim(), StringComparison.OrdinalIgnoreCase)));
+
+        if (conflict)
+            throw new InvalidOperationException("Another employee already has the DNI or FileNumber entered.");
+        
+        employee.UpdateInfo(dto);
+        SaveEmployees();
+        return employee;
     }
     
     // ! Events
@@ -177,7 +193,7 @@ public class VenueManager
     {
         throw new NotImplementedException();
     }
-    public Service UpdateEvent(string id, EventDto dto)
+    public Event UpdateEvent(string id, EventDto dto)
     {
         throw new NotImplementedException();
     }
