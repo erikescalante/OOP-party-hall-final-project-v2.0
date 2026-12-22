@@ -1,5 +1,6 @@
 using PartyHallProject.Domain.DTOs;
 using PartyHallProject.Domain.Entities;
+using PartyHallProject.Domain.Enums;
 using PartyHallProject.Persistence;
 
 namespace PartyHallProject;
@@ -93,9 +94,30 @@ public class VenueManager
         SaveEmployees();
         return newEmployee;
     }
-    public void RemoveEmployee(string id)
+    public void DeactivateEmployee(string id)
     {
-        throw new NotImplementedException();
+        Employee? employee = _employees.FirstOrDefault(e => 
+            string.Equals(e.Id.Trim(), id.Trim(), StringComparison.OrdinalIgnoreCase));
+        if (employee is null)
+            throw new KeyNotFoundException($"No employee with ID '{id}' was found.");
+
+        if (!employee.IsActive)
+            throw new InvalidOperationException($"Employee with ID '{id}' is already inactive.");
+
+        DateOnly today = DateOnly.FromDateTime(DateTime.Today);
+        if (employee is EventManager em && _events.Any(ev =>
+                ev.Status == EventStatus.Confirmed && ev.Date >= today && ev.ManagerId == em.Id))
+        {
+            throw new InvalidOperationException(
+                $"Employee with ID '{id}' has upcoming confirmed events assigned. Reassign them before deactivating.");
+        }
+
+        employee.Deactivate();
+        SaveEmployees();
+    }
+    public void ReactivateEmployee(string id)
+    {
+        
     }
     public Employee? GetEmployee(string id)
     {

@@ -24,11 +24,11 @@ public class Employee(
     public string LastName { get; private set; } = lastName;
     public string Dni { get; private set; } = dni.Length <= 8
         ? dni
-        : throw new ArgumentException("The Dni field cannot be more than 8 characters.");
+        : throw new ArgumentException("Dni field cannot be more than 8 characters.");
     public string FileNumber { get; private set; } = fileNumber;
     public decimal Salary { get; private set; } = salary > 0
         ? salary
-        : throw new ArgumentException("The Salary field cannot be negative.");
+        : throw new ArgumentException("Salary field cannot be negative.");
     public string Job { get; private set; } = job;
     public bool IsActive { get; private set; } = isActive;
 

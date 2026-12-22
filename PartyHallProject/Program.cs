@@ -3,7 +3,7 @@ using PartyHallProject.Persistence;
 
 namespace PartyHallProject;
 
-public static partial class Program
+public static class Program
 {
     private static void Main(string[] args)
     {
@@ -14,14 +14,16 @@ public static partial class Program
 
         // venueManager.AddEmployee(
         //     new EmployeeDto(
-        //         FirstName: "Andrés",
-        //         LastName: "Lopilato",
-        //         Dni: "23456789",
-        //         FileNumber: "PH-003",
-        //         Salary: 1_500m,
-        //         Job: "Chef",
-        //         SalaryBonus: 600m
+        //         FirstName: "",
+        //         LastName: "",
+        //         Dni: "",
+        //         FileNumber: "",
+        //         Salary: 0m,
+        //         Job: "",
+        //         SalaryBonus: 0m
         //         )
         //     );
+        
+        venueManager.DeactivateEmployee("b73c9d2");
     }
 }

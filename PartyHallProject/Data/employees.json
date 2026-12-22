@@ -19,7 +19,7 @@
     "FileNumber": "PH-002",
     "Salary": 1400,
     "Job": "Waiter",
-    "IsActive": true
+    "IsActive": false
   },
   {
     "type": "eventManager",
