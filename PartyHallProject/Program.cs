@@ -19,6 +19,9 @@ public static class Program
         // );
 
         IReadOnlyList<Service> services = venueManager.GetServices();
-        foreach (Service s in services) Console.WriteLine(s);
+        // foreach (Service s in services) Console.WriteLine(s);
+        
+        // venueManager.DeactivateService(services[0].Id);
+        venueManager.ReactivateService(services[0].Id);
     }
 }

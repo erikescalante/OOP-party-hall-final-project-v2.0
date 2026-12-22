@@ -73,11 +73,25 @@ public class VenueManager
     }
     public void DeactivateService(string id)
     {
-        throw new NotImplementedException();
+        Service service = GetService(id) ??
+                  throw new KeyNotFoundException($"No service with ID '{id}' was found.");
+        
+        if(!service.IsActive)
+            throw new InvalidOperationException($"Service with ID '{id}' is already inactive.");
+        
+        service.Deactivate();
+        SaveServices();
     }
     public void ReactivateService(string id)
     {
-        throw new NotImplementedException();
+        Service service = GetService(id) ??
+                          throw new KeyNotFoundException($"No service with ID '{id}' was found.");
+        
+        if(service.IsActive)
+            throw new InvalidOperationException($"Service with ID '{id}' is already active.");
+        
+        service.Activate();
+        SaveServices();
     }
     public Service UpdateService(string id, ServiceDto dto)
     {
