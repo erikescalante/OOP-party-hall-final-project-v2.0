@@ -277,6 +277,10 @@ public class VenueManager
         if(anEvent.Status == EventStatus.Confirmed)
             throw new InvalidOperationException($"Event with ID '{id}' is already marked as confirmed.");
         
+        DateOnly today = DateOnly.FromDateTime(DateTime.Today);
+        if(anEvent.Date < today)
+            throw new InvalidOperationException($"The event with ID '{id}' has already passed its confirmation date.");
+        
         anEvent.MarkAsConfirmed();
         SaveEvents();
     }
@@ -287,6 +291,10 @@ public class VenueManager
         
         if(anEvent.Status == EventStatus.Cancelled)
             throw new InvalidOperationException($"Event with ID '{id}' is already marked as cancelled.");
+        
+        DateOnly today = DateOnly.FromDateTime(DateTime.Today);
+        if(anEvent.Date < today)
+            throw new InvalidOperationException($"The event with ID '{id}' has already passed its confirmation date.");
         
         anEvent.MarkAsCancelled();
         SaveEvents();
