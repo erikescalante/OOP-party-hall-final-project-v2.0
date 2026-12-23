@@ -256,7 +256,7 @@ public class VenueManager
         
         if (anEvent.Status == EventStatus.Cancelled)
             throw new InvalidOperationException(
-                $"The event with ID '{id}' is currently cancelled. Confirm it before updating.");
+                $"The event with ID '{id}' is marked as cancelled. Confirm it before updating.");
 
         if (_events.Any(e => e.Id != anEvent.Id && Equals(e.Date, dto.Date)))
             throw new InvalidOperationException($"An event is already booked for the date '{anEvent.Date}'");
@@ -267,6 +267,22 @@ public class VenueManager
         anEvent.UpdateDetails(dto);
         SaveEvents();
         return anEvent;
+    }
+
+    public void MarkEventAsConfirmed(string id)
+    {
+        Event anEvent = GetEvent(id)
+                        ?? throw new KeyNotFoundException($"No event with ID '{id}' was found.");
+        
+        if(anEvent.Status == EventStatus.Confirmed)
+            throw new InvalidOperationException($"Event with ID '{id}' is already marked as confirmed.");
+        
+        anEvent.MarkAsConfirmed();
+        SaveEvents();
+    }
+    public void MarkEventAsCancelled(string id)
+    {
+        
     }
     public IReadOnlyList<Client> GetClients()
     {
