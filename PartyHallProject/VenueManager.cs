@@ -282,7 +282,14 @@ public class VenueManager
     }
     public void MarkEventAsCancelled(string id)
     {
+        Event anEvent = GetEvent(id)
+                        ?? throw new KeyNotFoundException($"No event with ID '{id}' was found.");
         
+        if(anEvent.Status == EventStatus.Cancelled)
+            throw new InvalidOperationException($"Event with ID '{id}' is already marked as cancelled.");
+        
+        anEvent.MarkAsCancelled();
+        SaveEvents();
     }
     public IReadOnlyList<Client> GetClients()
     {
