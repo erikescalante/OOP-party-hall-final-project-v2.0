@@ -113,27 +113,6 @@ public class VenueManager
         return service;
     }
     
-    // public Employee UpdateEmployee(string id, EmployeeDto dto)
-    // {
-    //     Employee employee = GetEmployee(id)
-    //                         ?? throw new KeyNotFoundException($"No employee with ID '{id}' was found.");
-    //
-    //     if (!employee.IsActive)
-    //         throw new InvalidOperationException($"Employee with ID '{id}' is inactive. Activate them before updating.");
-    //     
-    //     bool conflict = _employees.Any(e =>
-    //         e.Id != employee.Id &&
-    //         (string.Equals(e.Dni.Trim(), dto.Dni.Trim(), StringComparison.OrdinalIgnoreCase) ||
-    //          string.Equals(e.FileNumber.Trim(), dto.FileNumber.Trim(), StringComparison.OrdinalIgnoreCase)));
-    //
-    //     if (conflict)
-    //         throw new InvalidOperationException("Another employee already has the DNI or FileNumber entered.");
-    //     
-    //     employee.UpdateInfo(dto); 
-    //     SaveEmployees();
-    //     return employee;
-    // }
-    
     // ! Employees
     public Employee AddEmployee(EmployeeDto dto)
     {
@@ -241,19 +220,32 @@ public class VenueManager
     {
         throw new NotImplementedException();
     }
-    public CancellationSummary CancelEvent(string id, DateOnly cancellationDate)
-    {
-        throw new NotImplementedException();
-    }
     public Event? GetEvent(string id)
     {
-        throw new NotImplementedException();
+        return _events.FirstOrDefault(e => 
+            string.Equals(e.Id.Trim(), id.Trim(), StringComparison.OrdinalIgnoreCase));
     }
     public IReadOnlyList<Event> GetEvents()
     {
-        throw new NotImplementedException();
+        return _events
+            .OrderBy(e => e.Date)
+            .ThenBy(e => e.Time)
+            .ToList()
+            .AsReadOnly();
     }
     public IReadOnlyList<Event> GetEventsByMonth(int year, int month)
+    {
+        if (month is < 1 or > 12)
+            throw new ArgumentOutOfRangeException(nameof(month), "Month must be between 1 and 12.");
+        
+        return _events
+            .Where(e => e.Date.Year == year && e.Date.Month == month)
+            .OrderBy(e => e.Date)
+            .ThenBy(e => e.Time)
+            .ToList()
+            .AsReadOnly();
+    }
+    public CancellationSummary CancelEvent(string id, DateOnly cancellationDate)
     {
         throw new NotImplementedException();
     }
@@ -261,8 +253,13 @@ public class VenueManager
     {
         throw new NotImplementedException();
     }
+
     public IReadOnlyList<Client> GetClients()
     {
-        throw new NotImplementedException();
+        return _events
+            .Select(e => e.Client)
+            .DistinctBy(c => c.Dni.Trim(), StringComparer.OrdinalIgnoreCase)
+            .ToList()
+            .AsReadOnly();
     }
 }
