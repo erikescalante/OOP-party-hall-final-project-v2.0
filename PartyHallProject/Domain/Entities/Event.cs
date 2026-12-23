@@ -49,12 +49,10 @@ public class Event(
     public void RemoveService(string serviceId)
     {
         ContractedService service = Services.FirstOrDefault(s => s.ServiceId == serviceId)
-                                    ?? throw new KeyNotFoundException(
-                                        $"No service with ID '{serviceId}' found in event");
+                                    ?? throw new KeyNotFoundException($"No service with ID '{serviceId}' found in event");
 
         _services.Remove(service);
     }
-
     public void UpdateDetails(EventDto dto)
     {
         ValidateDate(dto.Date);

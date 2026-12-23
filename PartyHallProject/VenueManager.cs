@@ -288,7 +288,6 @@ public class VenueManager
         SaveEvents();
         return eventMatch;
     }
-
     public void MarkEventAsConfirmed(string id)
     {
         Event eventMatch = GetEvent(id)
@@ -325,9 +324,82 @@ public class VenueManager
         eventMatch.MarkAsCancelled();
         SaveEvents();
     }
+    public void AddServiceToEvent(string eventId, string serviceId, int quantity)
+    {
+        if (quantity <= 0)
+            throw new ArgumentOutOfRangeException(nameof(quantity), "Quantity must be greater than zero.");
+
+        Event eventMatch = GetEvent(eventId)
+                           ?? throw new KeyNotFoundException($"No event with ID '{eventId}' was found.");
+
+        if (eventMatch.Status == EventStatus.Cancelled)
+            throw new InvalidOperationException($"Cannot add services to cancelled event '{eventId}'.");
+
+        DateOnly today = DateOnly.FromDateTime(DateTime.Today);
+        if (eventMatch.Date < today)
+            throw new InvalidOperationException($"Cannot add services to a past event ('{eventId}').");
+
+        Service serviceMatch = GetService(serviceId)
+                               ?? throw new KeyNotFoundException($"No service with ID '{serviceId}' was found.");
+
+        if (!serviceMatch.IsActive)
+            throw new InvalidOperationException($"Service '{serviceMatch.Name}' is inactive and cannot be added.");
+
+        if (eventMatch.Services.Any(s => string.Equals(s.ServiceId.Trim(), serviceMatch.Id.Trim(), StringComparison.OrdinalIgnoreCase)))
+            throw new InvalidOperationException($"Service '{serviceMatch.Name}' is already added to event '{eventId}'.");
+
+        ContractedService contracted = ContractedService.FromService(serviceMatch, quantity);
+        eventMatch.AddService(contracted);
+        SaveEvents();
+    }
+    public void RemoveServiceFromEvent(string eventId, string serviceId)
+    {
+        Event eventMatch = GetEvent(eventId)
+                           ?? throw new KeyNotFoundException($"No event with ID '{eventId}' was found.");
+
+        if (eventMatch.Status == EventStatus.Cancelled)
+            throw new InvalidOperationException($"Cannot remove services from cancelled event '{eventId}'.");
+
+        eventMatch.RemoveService(serviceId);
+        SaveEvents();
+    }
     public CancellationSummary CancelEvent(string id, DateOnly cancellationDate)
     {
-        throw new NotImplementedException();
+        Event eventMatch = GetEvent(id)
+                           ?? throw new KeyNotFoundException($"No event with ID '{id}' was found.");
+
+        if (eventMatch.Status == EventStatus.Cancelled)
+            throw new InvalidOperationException($"Event with ID '{id}' is already marked as cancelled.");
+
+        if (cancellationDate > eventMatch.Date)
+            throw new InvalidOperationException("Cancellation date cannot be after the event date.");
+
+        bool moreThanOneMonthNotice = cancellationDate < eventMatch.Date.AddMonths(-1);
+        CancellationSummary summary;
+
+        if (moreThanOneMonthNotice)
+        {
+            summary = new CancellationSummary(
+                DepositRefunded: false,
+                RefundedAmount: 0m,
+                AmountDue: 0m,
+                Reason: "Cancelled more than one month in advance. Deposit is not refunded."
+            );
+        }
+        else
+        {
+            decimal amountDue = Math.Max(0m, eventMatch.TotalAmount - eventMatch.Deposit);
+            summary = new CancellationSummary(
+                DepositRefunded: false,
+                RefundedAmount: 0m,
+                AmountDue: amountDue,
+                Reason: "Cancelled one month or less in advance. Remaining balance of the full event is due."
+            );
+        }
+
+        eventMatch.MarkAsCancelled();
+        SaveEvents();
+        return summary;
     }
     public IReadOnlyList<Client> GetClients()
     {
