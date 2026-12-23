@@ -245,10 +245,6 @@ public class VenueManager
             .ToList()
             .AsReadOnly();
     }
-    public CancellationSummary CancelEvent(string id, DateOnly cancellationDate)
-    {
-        throw new NotImplementedException();
-    }
     public Event UpdateEvent(string id, EventDto dto)
     {
         Event anEvent = GetEvent(id)
@@ -298,6 +294,10 @@ public class VenueManager
         
         anEvent.MarkAsCancelled();
         SaveEvents();
+    }
+    public CancellationSummary CancelEvent(string id, DateOnly cancellationDate)
+    {
+        throw new NotImplementedException();
     }
     public IReadOnlyList<Client> GetClients()
     {
