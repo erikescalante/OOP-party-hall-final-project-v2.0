@@ -47,6 +47,6 @@ public class Service(
     // ! Validation
     private static decimal ValidateNonNegative(decimal value)
         => value < 0
-            ? throw new ArgumentException($"UnitValue field cannot be negative.")
+            ? throw new ArgumentException($"UnitPrice field cannot be negative.")
             : value;
 }

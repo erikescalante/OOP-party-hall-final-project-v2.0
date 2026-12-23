@@ -4,7 +4,7 @@
     "Name": "Security",
     "Description": "Access and parking control",
     "IsActive": true,
-    "UnitPrice": 200
+    "UnitPrice": 400
   },
   {
     "Id": "b72d9e4",

@@ -95,8 +95,44 @@ public class VenueManager
     }
     public Service UpdateService(string id, ServiceDto dto)
     {
-        throw new NotImplementedException();
+        Service service = GetService(id) ??
+                          throw new KeyNotFoundException($"No service with ID '{id}' was found.");
+        
+        if(!service.IsActive)
+            throw new InvalidOperationException($"Service with ID '{id}' is inactive. Activate it before updating.");
+        
+        bool conflict = _services.Any(s =>
+            s.Id != service.Id &&
+            string.Equals(s.Name.Trim(), dto.Name.Trim(), StringComparison.OrdinalIgnoreCase));
+
+        if (conflict)
+            throw new InvalidOperationException($"Another service with name '{dto.Name}' already exists.");
+        
+        service.UpdateDetails(dto);
+        SaveServices();
+        return service;
     }
+    
+    // public Employee UpdateEmployee(string id, EmployeeDto dto)
+    // {
+    //     Employee employee = GetEmployee(id)
+    //                         ?? throw new KeyNotFoundException($"No employee with ID '{id}' was found.");
+    //
+    //     if (!employee.IsActive)
+    //         throw new InvalidOperationException($"Employee with ID '{id}' is inactive. Activate them before updating.");
+    //     
+    //     bool conflict = _employees.Any(e =>
+    //         e.Id != employee.Id &&
+    //         (string.Equals(e.Dni.Trim(), dto.Dni.Trim(), StringComparison.OrdinalIgnoreCase) ||
+    //          string.Equals(e.FileNumber.Trim(), dto.FileNumber.Trim(), StringComparison.OrdinalIgnoreCase)));
+    //
+    //     if (conflict)
+    //         throw new InvalidOperationException("Another employee already has the DNI or FileNumber entered.");
+    //     
+    //     employee.UpdateInfo(dto); 
+    //     SaveEmployees();
+    //     return employee;
+    // }
     
     // ! Employees
     public Employee AddEmployee(EmployeeDto dto)
