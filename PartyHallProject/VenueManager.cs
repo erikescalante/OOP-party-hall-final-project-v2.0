@@ -64,6 +64,8 @@ public class VenueManager
     }
     public Service? GetService(string id)
     {
+        if(string.IsNullOrWhiteSpace(id)) return null;
+        
         return _services.FirstOrDefault(service => 
             string.Equals(service.Id.Trim(), id.Trim(), StringComparison.OrdinalIgnoreCase));
     }
@@ -152,6 +154,8 @@ public class VenueManager
     }
     public Employee? GetEmployee(string id)
     {
+        if(string.IsNullOrWhiteSpace(id)) return null;
+        
         return _employees.FirstOrDefault(employee => 
             string.Equals(employee.Id.Trim(), id.Trim(), StringComparison.OrdinalIgnoreCase));
     }
@@ -239,6 +243,8 @@ public class VenueManager
     }
     public Event? GetEvent(string id)
     {
+        if(string.IsNullOrWhiteSpace(id)) return null;
+        
         return _events.FirstOrDefault(e => 
             string.Equals(e.Id.Trim(), id.Trim(), StringComparison.OrdinalIgnoreCase));
     }
@@ -273,7 +279,7 @@ public class VenueManager
 
         if (_events.Any(e => 
                 e.Id != eventMatch.Id && Equals(e.Date, dto.Date) && e.Status == EventStatus.Confirmed))
-            throw new InvalidOperationException($"An event is already booked for the date '{eventMatch.Date}'");
+            throw new InvalidOperationException($"An event is already booked for the date '{dto.Date}'");
 
         if (GetEmployee(dto.ManagerId) is not EventManager { IsActive: true })
             throw new InvalidOperationException($"The ManagerId '{dto.ManagerId}' belongs to an event manager that does not exist or is currently inactive");
@@ -290,6 +296,12 @@ public class VenueManager
         
         if(eventMatch.Status == EventStatus.Confirmed)
             throw new InvalidOperationException($"Event with ID '{id}' is already marked as confirmed.");
+        
+        if (_events.Any(e => e.Id != eventMatch.Id && e.Date == eventMatch.Date && e.Status == EventStatus.Confirmed))
+            throw new InvalidOperationException($"Another event is already confirmed for the date '{eventMatch.Date}'.");
+
+        if (GetEmployee(eventMatch.ManagerId) is not EventManager { IsActive: true })
+            throw new InvalidOperationException($"Assigned manager '{eventMatch.ManagerId}' does not exist or is inactive.");
         
         DateOnly today = DateOnly.FromDateTime(DateTime.Today);
         if(eventMatch.Date < today)
@@ -308,7 +320,7 @@ public class VenueManager
         
         DateOnly today = DateOnly.FromDateTime(DateTime.Today);
         if(eventMatch.Date < today)
-            throw new InvalidOperationException($"The event with ID '{id}' has already passed its confirmation date.");
+            throw new InvalidOperationException($"Cannot cancel an event whose date has already passed.");
         
         eventMatch.MarkAsCancelled();
         SaveEvents();
