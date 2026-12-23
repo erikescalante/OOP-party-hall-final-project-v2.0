@@ -20,11 +20,7 @@ public class Event(
     /**** FIELDS ****/
     public string Id { get; private set; } = id;
     public Client Client { get; private set; } = client;
-    public DateOnly Date
-    {
-        get;
-        private set => field = ValidateDate(value);
-    } = ValidateDate(date);
+    public DateOnly Date { get; private set; } = date;
     public TimeOnly Time { get; private set; } = time;
     public string Type { get; private set; } = type;
     public string ManagerId { get; private set; } = managerId;
@@ -41,7 +37,7 @@ public class Event(
     
     /**** CONSTRUCTOR ****/ 
     public Event(Client client, DateOnly date, TimeOnly time, string type, string managerId, decimal deposit)
-        : this(Utils.GenerateId(), client, date, time, type, managerId, deposit, EventStatus.Confirmed, [])
+        : this(Utils.GenerateId(), client, ValidateDate(date), time, type, managerId, deposit, EventStatus.Confirmed, [])
     {
     }
 
@@ -61,6 +57,8 @@ public class Event(
 
     public void UpdateDetails(EventDto dto)
     {
+        ValidateDate(dto.Date);
+        
         Client = dto.Client;
         Date = dto.Date;
         Time = dto.Time;
@@ -76,7 +74,7 @@ public class Event(
             : value;
     
     private static DateOnly ValidateDate(DateOnly value)
-        => value <= DateOnly.FromDateTime(DateTime.Now) 
-            ? throw new InvalidOperationException()
+        => value <= DateOnly.FromDateTime(DateTime.Today) 
+            ? throw new InvalidOperationException("Cannot book an event for a past date.")
             : value;
 }
