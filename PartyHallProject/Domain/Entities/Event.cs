@@ -20,16 +20,25 @@ public class Event(
     /**** FIELDS ****/
     public string Id { get; private set; } = id;
     public Client Client { get; private set; } = client;
-    public DateOnly Date { get; private set; } = date;
+    public DateOnly Date
+    {
+        get;
+        private set => field = ValidateDate(value);
+    } = ValidateDate(date);
     public TimeOnly Time { get; private set; } = time;
     public string Type { get; private set; } = type;
     public string ManagerId { get; private set; } = managerId;
-    public decimal Deposit { get; private set; } = deposit;
+
+    public decimal Deposit
+    {
+        get;
+        private set => field = ValidateNonNegative(value);
+    } = ValidateNonNegative(deposit);
     public EventStatus Status { get; private set; } = status;
     private readonly List<ContractedService> _services = services ?? [];
     [JsonInclude] public IReadOnlyList<ContractedService> Services => _services.AsReadOnly();
     [JsonIgnore] public decimal TotalAmount => _services.Sum(s => s.SubTotal);
-
+    
     /**** CONSTRUCTOR ****/ 
     public Event(Client client, DateOnly date, TimeOnly time, string type, string managerId, decimal deposit)
         : this(Utils.GenerateId(), client, date, time, type, managerId, deposit, EventStatus.Confirmed, [])
@@ -67,4 +76,15 @@ public class Event(
         ManagerId = dto.ManagerId;
         Deposit = dto.Deposit;
     }
+    
+    // ! Validate methods
+    private static decimal ValidateNonNegative(decimal value)
+        => value < 0
+            ? throw new ArgumentException($"Deposit field cannot be negative.")
+            : value;
+    
+    private static DateOnly ValidateDate(DateOnly value)
+        => value <= DateOnly.FromDateTime(DateTime.Now) 
+            ? throw new InvalidOperationException()
+            : value;
 }
