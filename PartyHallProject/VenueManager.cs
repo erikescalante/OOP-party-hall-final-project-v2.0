@@ -251,9 +251,23 @@ public class VenueManager
     }
     public Event UpdateEvent(string id, EventDto dto)
     {
-        throw new NotImplementedException();
-    }
+        Event anEvent = GetEvent(id)
+                            ?? throw new KeyNotFoundException($"No event with ID '{id}' was found.");
+        
+        if (anEvent.Status == EventStatus.Cancelled)
+            throw new InvalidOperationException(
+                $"The event with ID '{id}' is currently cancelled. Confirm it before updating.");
 
+        if (_events.Any(e => e.Id != anEvent.Id && Equals(e.Date, dto.Date)))
+            throw new InvalidOperationException($"An event is already booked for the date '{anEvent.Date}'");
+
+        if (GetEmployee(dto.ManagerId) is not EventManager { IsActive: true })
+            throw new InvalidOperationException($"The ManagerId '{dto.ManagerId}' belongs to an event manager that does not exist or is currently inactive");
+        
+        anEvent.UpdateDetails(dto);
+        SaveEvents();
+        return anEvent;
+    }
     public IReadOnlyList<Client> GetClients()
     {
         return _events
