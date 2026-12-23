@@ -41,26 +41,26 @@ public class VenueManager
     // ! Services
     public Service AddService(ServiceDto dto)
     {
-        Service? service = _services.FirstOrDefault(s =>
+        Service? serviceMatch = _services.FirstOrDefault(s =>
             string.Equals(s.Name.Trim(), dto.Name.Trim(), StringComparison.OrdinalIgnoreCase));
         
-        if (service != null)
+        if (serviceMatch != null)
         {
-            throw new InvalidOperationException(service.IsActive 
-                ? $"Service with name '{service.Name}' already exists." 
-                : $"Service with name '{service.Name}' already exists and is marked as inactive."
+            throw new InvalidOperationException(serviceMatch.IsActive 
+                ? $"Service with name '{serviceMatch.Name}' already exists." 
+                : $"Service with name '{serviceMatch.Name}' already exists and is marked as inactive."
             );
         }
 
-        var newService = new Service(
+        var service = new Service(
             dto.Name,
             dto.Description,
             dto.UnitPrice
             );
         
-        _services.Add(newService);
+        _services.Add(service);
         SaveServices();
-        return newService;
+        return service;
     }
     public Service? GetService(string id)
     {
@@ -73,61 +73,61 @@ public class VenueManager
     }
     public void DeactivateService(string id)
     {
-        Service service = GetService(id) ??
+        Service serviceMatch = GetService(id) ??
                   throw new KeyNotFoundException($"No service with ID '{id}' was found.");
         
-        if(!service.IsActive)
+        if(!serviceMatch.IsActive)
             throw new InvalidOperationException($"Service with ID '{id}' is already inactive.");
         
-        service.Deactivate();
+        serviceMatch.Deactivate();
         SaveServices();
     }
     public void ReactivateService(string id)
     {
-        Service service = GetService(id) ??
-                          throw new KeyNotFoundException($"No service with ID '{id}' was found.");
+        Service serviceMatch = GetService(id) ??
+                               throw new KeyNotFoundException($"No service with ID '{id}' was found.");
         
-        if(service.IsActive)
+        if(serviceMatch.IsActive)
             throw new InvalidOperationException($"Service with ID '{id}' is already active.");
         
-        service.Activate();
+        serviceMatch.Activate();
         SaveServices();
     }
     public Service UpdateService(string id, ServiceDto dto)
     {
-        Service service = GetService(id) ??
-                          throw new KeyNotFoundException($"No service with ID '{id}' was found.");
+        Service serviceMatch = GetService(id) ??
+                               throw new KeyNotFoundException($"No service with ID '{id}' was found.");
         
-        if(!service.IsActive)
+        if(!serviceMatch.IsActive)
             throw new InvalidOperationException($"Service with ID '{id}' is inactive. Activate it before updating.");
         
         bool conflict = _services.Any(s =>
-            s.Id != service.Id &&
+            s.Id != serviceMatch.Id &&
             string.Equals(s.Name.Trim(), dto.Name.Trim(), StringComparison.OrdinalIgnoreCase));
 
         if (conflict)
             throw new InvalidOperationException($"Another service with name '{dto.Name}' already exists.");
         
-        service.UpdateDetails(dto);
+        serviceMatch.UpdateDetails(dto);
         SaveServices();
-        return service;
+        return serviceMatch;
     }
     
     // ! Employees
     public Employee AddEmployee(EmployeeDto dto)
     {
-        Employee? employee = _employees.FirstOrDefault(e => 
+        Employee? employeeMatch = _employees.FirstOrDefault(e => 
             string.Equals(e.Dni.Trim(), dto.Dni.Trim(), StringComparison.OrdinalIgnoreCase) 
             || string.Equals(e.FileNumber.Trim(), dto.FileNumber.Trim(), StringComparison.OrdinalIgnoreCase));
-        if (employee != null)
+        if (employeeMatch != null)
         {
-            throw new InvalidOperationException(employee.IsActive 
+            throw new InvalidOperationException(employeeMatch.IsActive 
                     ? "There is already an employee with the DNI/FileNumber entered." 
                     : "There is an inactive employee with the DNI/FileNumber entered."
                 );
         }   
 
-        Employee newEmployee = dto.SalaryBonus is decimal bonus
+        Employee employee = dto.SalaryBonus is decimal bonus
             ? new EventManager(
                 dto.FirstName, 
                 dto.LastName, 
@@ -146,9 +146,9 @@ public class VenueManager
                 dto.Job
                 );
         
-        _employees.Add(newEmployee);
+        _employees.Add(employee);
         SaveEmployees();
-        return newEmployee;
+        return employee;
     }
     public Employee? GetEmployee(string id)
     {
@@ -166,59 +166,76 @@ public class VenueManager
     }
     public void DeactivateEmployee(string id)
     {
-        Employee employee = GetEmployee(id)
+        Employee employeeMatch = GetEmployee(id)
                             ?? throw new KeyNotFoundException($"No employee with ID '{id}' was found.");
 
-        if (!employee.IsActive)
+        if (!employeeMatch.IsActive)
             throw new InvalidOperationException($"Employee with ID '{id}' is already inactive.");
 
         DateOnly today = DateOnly.FromDateTime(DateTime.Today);
-        if (employee is EventManager em && _events.Any(ev =>
+        if (employeeMatch is EventManager em && _events.Any(ev =>
                 ev.Status == EventStatus.Confirmed && ev.Date >= today && ev.ManagerId == em.Id))
         {
             throw new InvalidOperationException(
                 $"Employee with ID '{id}' has upcoming confirmed events assigned. Reassign them before deactivating.");
         }
 
-        employee.Deactivate();
+        employeeMatch.Deactivate();
         SaveEmployees();
     }
     public void ReactivateEmployee(string id)
     {
-        Employee employee = GetEmployee(id)
-                            ?? throw new KeyNotFoundException($"No employee with ID '{id}' was found.");
+        Employee employeeMatch = GetEmployee(id)
+                                 ?? throw new KeyNotFoundException($"No employee with ID '{id}' was found.");
         
-        if (employee.IsActive)
+        if (employeeMatch.IsActive)
             throw new InvalidOperationException($"Employee with ID '{id}' is already active.");
         
-        employee.Activate();
+        employeeMatch.Activate();
         SaveEmployees();
     }
     public Employee UpdateEmployee(string id, EmployeeDto dto)
     {
-        Employee employee = GetEmployee(id)
-                            ?? throw new KeyNotFoundException($"No employee with ID '{id}' was found.");
+        Employee employeeMatch = GetEmployee(id)
+                                 ?? throw new KeyNotFoundException($"No employee with ID '{id}' was found.");
 
-        if (!employee.IsActive)
+        if (!employeeMatch.IsActive)
             throw new InvalidOperationException($"Employee with ID '{id}' is inactive. Activate them before updating.");
         
         bool conflict = _employees.Any(e =>
-            e.Id != employee.Id &&
+            e.Id != employeeMatch.Id &&
             (string.Equals(e.Dni.Trim(), dto.Dni.Trim(), StringComparison.OrdinalIgnoreCase) ||
              string.Equals(e.FileNumber.Trim(), dto.FileNumber.Trim(), StringComparison.OrdinalIgnoreCase)));
 
         if (conflict)
             throw new InvalidOperationException("Another employee already has the DNI or FileNumber entered.");
         
-        employee.UpdateInfo(dto); 
+        employeeMatch.UpdateInfo(dto); 
         SaveEmployees();
-        return employee;
+        return employeeMatch;
     }
     
     // ! Events
     public Event BookEvent(EventDto dto)
     {
-        throw new NotImplementedException();
+        if (_events.Any(e => Equals(e.Date, dto.Date) && e.Status == EventStatus.Confirmed))
+            throw new InvalidOperationException($"An event is already booked for the date '{dto.Date}'");
+        
+        if (GetEmployee(dto.ManagerId) is not EventManager { IsActive: true })
+            throw new InvalidOperationException($"The ManagerId '{dto.ManagerId}' belongs to an event manager that does not exist or is currently inactive");
+
+        var newEvent = new Event(
+            dto.Client,
+            dto.Date,
+            dto.Time,
+            dto.Type,
+            dto.ManagerId,
+            dto.Deposit
+            );
+
+        _events.Add(newEvent);
+        SaveEvents();
+        return newEvent;
     }
     public Event? GetEvent(string id)
     {
@@ -247,52 +264,53 @@ public class VenueManager
     }
     public Event UpdateEvent(string id, EventDto dto)
     {
-        Event anEvent = GetEvent(id)
+        Event eventMatch = GetEvent(id)
                             ?? throw new KeyNotFoundException($"No event with ID '{id}' was found.");
         
-        if (anEvent.Status == EventStatus.Cancelled)
+        if (eventMatch.Status == EventStatus.Cancelled)
             throw new InvalidOperationException(
                 $"The event with ID '{id}' is marked as cancelled. Confirm it before updating.");
 
-        if (_events.Any(e => e.Id != anEvent.Id && Equals(e.Date, dto.Date)))
-            throw new InvalidOperationException($"An event is already booked for the date '{anEvent.Date}'");
+        if (_events.Any(e => 
+                e.Id != eventMatch.Id && Equals(e.Date, dto.Date) && e.Status == EventStatus.Confirmed))
+            throw new InvalidOperationException($"An event is already booked for the date '{eventMatch.Date}'");
 
         if (GetEmployee(dto.ManagerId) is not EventManager { IsActive: true })
             throw new InvalidOperationException($"The ManagerId '{dto.ManagerId}' belongs to an event manager that does not exist or is currently inactive");
         
-        anEvent.UpdateDetails(dto);
+        eventMatch.UpdateDetails(dto);
         SaveEvents();
-        return anEvent;
+        return eventMatch;
     }
 
     public void MarkEventAsConfirmed(string id)
     {
-        Event anEvent = GetEvent(id)
+        Event eventMatch = GetEvent(id)
                         ?? throw new KeyNotFoundException($"No event with ID '{id}' was found.");
         
-        if(anEvent.Status == EventStatus.Confirmed)
+        if(eventMatch.Status == EventStatus.Confirmed)
             throw new InvalidOperationException($"Event with ID '{id}' is already marked as confirmed.");
         
         DateOnly today = DateOnly.FromDateTime(DateTime.Today);
-        if(anEvent.Date < today)
+        if(eventMatch.Date < today)
             throw new InvalidOperationException($"The event with ID '{id}' has already passed its confirmation date.");
         
-        anEvent.MarkAsConfirmed();
+        eventMatch.MarkAsConfirmed();
         SaveEvents();
     }
     public void MarkEventAsCancelled(string id)
     {
-        Event anEvent = GetEvent(id)
-                        ?? throw new KeyNotFoundException($"No event with ID '{id}' was found.");
+        Event eventMatch = GetEvent(id)
+                           ?? throw new KeyNotFoundException($"No event with ID '{id}' was found.");
         
-        if(anEvent.Status == EventStatus.Cancelled)
+        if(eventMatch.Status == EventStatus.Cancelled)
             throw new InvalidOperationException($"Event with ID '{id}' is already marked as cancelled.");
         
         DateOnly today = DateOnly.FromDateTime(DateTime.Today);
-        if(anEvent.Date < today)
+        if(eventMatch.Date < today)
             throw new InvalidOperationException($"The event with ID '{id}' has already passed its confirmation date.");
         
-        anEvent.MarkAsCancelled();
+        eventMatch.MarkAsCancelled();
         SaveEvents();
     }
     public CancellationSummary CancelEvent(string id, DateOnly cancellationDate)
