@@ -11,8 +11,4 @@
       <Folder Include="Exceptions\" />
     </ItemGroup>
 
-    <ItemGroup>
-      <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
-    </ItemGroup>
-
 </Project>

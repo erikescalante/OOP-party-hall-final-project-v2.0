@@ -10,9 +10,28 @@ public static class Program
     {
         var venueManager = new VenueManager(
             new JsonFileManager(),
-            "./PartyHallProject/Data/"
+            ResolveDataDirectory()
             );
 
         
+    }
+
+    private static string ResolveDataDirectory()
+    {
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+        while (directory != null)
+        {
+            string candidate = Path.Combine(directory.FullName, "PartyHallProject", "Data");
+            if (Directory.Exists(candidate))
+                return candidate;
+
+            string directCandidate = Path.Combine(directory.FullName, "Data");
+            if (Directory.Exists(directCandidate) && File.Exists(Path.Combine(directCandidate, "services.json")))
+                return directCandidate;
+
+            directory = directory.Parent;
+        }
+
+        return Path.Combine(AppContext.BaseDirectory, "Data");
     }
 }

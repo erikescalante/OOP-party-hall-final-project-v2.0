@@ -41,8 +41,11 @@ public class VenueManager
     // ! Services
     public Service AddService(ServiceDto dto)
     {
+        ArgumentNullException.ThrowIfNull(dto);
+        string name = (dto.Name ?? string.Empty).Trim();
+
         Service? serviceMatch = _services.FirstOrDefault(s =>
-            string.Equals(s.Name.Trim(), dto.Name.Trim(), StringComparison.OrdinalIgnoreCase));
+            string.Equals(s.Name.Trim(), name, StringComparison.OrdinalIgnoreCase));
         
         if (serviceMatch != null)
         {
@@ -97,6 +100,9 @@ public class VenueManager
     }
     public Service UpdateService(string id, ServiceDto dto)
     {
+        ArgumentNullException.ThrowIfNull(dto);
+        string name = (dto.Name ?? string.Empty).Trim();
+
         Service serviceMatch = GetService(id) ??
                                throw new KeyNotFoundException($"No service with ID '{id}' was found.");
         
@@ -105,7 +111,7 @@ public class VenueManager
         
         bool conflict = _services.Any(s =>
             s.Id != serviceMatch.Id &&
-            string.Equals(s.Name.Trim(), dto.Name.Trim(), StringComparison.OrdinalIgnoreCase));
+            string.Equals(s.Name.Trim(), name, StringComparison.OrdinalIgnoreCase));
 
         if (conflict)
             throw new InvalidOperationException($"Another service with name '{dto.Name}' already exists.");
@@ -118,9 +124,13 @@ public class VenueManager
     // ! Employees
     public Employee AddEmployee(EmployeeDto dto)
     {
+        ArgumentNullException.ThrowIfNull(dto);
+        string dni = (dto.Dni ?? string.Empty).Trim();
+        string fileNumber = (dto.FileNumber ?? string.Empty).Trim();
+
         Employee? employeeMatch = _employees.FirstOrDefault(e => 
-            string.Equals(e.Dni.Trim(), dto.Dni.Trim(), StringComparison.OrdinalIgnoreCase) 
-            || string.Equals(e.FileNumber.Trim(), dto.FileNumber.Trim(), StringComparison.OrdinalIgnoreCase));
+            string.Equals(e.Dni.Trim(), dni, StringComparison.OrdinalIgnoreCase) 
+            || string.Equals(e.FileNumber.Trim(), fileNumber, StringComparison.OrdinalIgnoreCase));
         if (employeeMatch != null)
         {
             throw new InvalidOperationException(employeeMatch.IsActive 
@@ -200,6 +210,10 @@ public class VenueManager
     }
     public Employee UpdateEmployee(string id, EmployeeDto dto)
     {
+        ArgumentNullException.ThrowIfNull(dto);
+        string dni = (dto.Dni ?? string.Empty).Trim();
+        string fileNumber = (dto.FileNumber ?? string.Empty).Trim();
+
         Employee employeeMatch = GetEmployee(id)
                                  ?? throw new KeyNotFoundException($"No employee with ID '{id}' was found.");
 
@@ -208,8 +222,8 @@ public class VenueManager
         
         bool conflict = _employees.Any(e =>
             e.Id != employeeMatch.Id &&
-            (string.Equals(e.Dni.Trim(), dto.Dni.Trim(), StringComparison.OrdinalIgnoreCase) ||
-             string.Equals(e.FileNumber.Trim(), dto.FileNumber.Trim(), StringComparison.OrdinalIgnoreCase)));
+            (string.Equals(e.Dni.Trim(), dni, StringComparison.OrdinalIgnoreCase) ||
+             string.Equals(e.FileNumber.Trim(), fileNumber, StringComparison.OrdinalIgnoreCase)));
 
         if (conflict)
             throw new InvalidOperationException("Another employee already has the DNI or FileNumber entered.");
@@ -220,13 +234,37 @@ public class VenueManager
     }
     
     // ! Events
-    public Event BookEvent(EventDto dto)
+    public Event BookEvent(EventDto dto, IReadOnlyCollection<(string ServiceId, int Quantity)>? initialServices = null)
     {
+        ArgumentNullException.ThrowIfNull(dto);
+
         if (_events.Any(e => Equals(e.Date, dto.Date) && e.Status == EventStatus.Confirmed))
-            throw new InvalidOperationException($"An event is already booked for the date '{dto.Date}'");
+            throw new InvalidOperationException($"An event is already booked for the date '{dto.Date}'.");
         
         if (GetEmployee(dto.ManagerId) is not EventManager { IsActive: true })
-            throw new InvalidOperationException($"The ManagerId '{dto.ManagerId}' belongs to an event manager that does not exist or is currently inactive");
+            throw new InvalidOperationException($"The ManagerId '{dto.ManagerId}' belongs to an event manager that does not exist or is currently inactive.");
+
+        List<ContractedService> contractedServices = [];
+        if (initialServices is { Count: > 0 })
+        {
+            var seenServiceIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var (serviceId, quantity) in initialServices)
+            {
+                if (quantity <= 0)
+                    throw new ArgumentOutOfRangeException(nameof(initialServices), "Service quantity must be greater than zero.");
+
+                Service serviceMatch = GetService(serviceId)
+                    ?? throw new KeyNotFoundException($"No service with ID '{serviceId}' was found.");
+
+                if (!serviceMatch.IsActive)
+                    throw new InvalidOperationException($"Service '{serviceMatch.Name}' is inactive and cannot be added.");
+
+                if (!seenServiceIds.Add(serviceMatch.Id.Trim()))
+                    throw new InvalidOperationException($"Service '{serviceMatch.Name}' is duplicated in the booking request.");
+
+                contractedServices.Add(ContractedService.FromService(serviceMatch, quantity));
+            }
+        }
 
         var newEvent = new Event(
             dto.Client,
@@ -236,6 +274,9 @@ public class VenueManager
             dto.ManagerId,
             dto.Deposit
             );
+
+        foreach (ContractedService contracted in contractedServices)
+            newEvent.AddService(contracted);
 
         _events.Add(newEvent);
         SaveEvents();
@@ -275,7 +316,7 @@ public class VenueManager
         
         if (eventMatch.Status == EventStatus.Cancelled)
             throw new InvalidOperationException(
-                $"The event with ID '{id}' is marked as cancelled. Confirm it before updating.");
+                $"The event with ID '{id}' is cancelled. Re-confirm it before updating.");
 
         if (_events.Any(e => 
                 e.Id != eventMatch.Id && Equals(e.Date, dto.Date) && e.Status == EventStatus.Confirmed))
@@ -307,21 +348,6 @@ public class VenueManager
             throw new InvalidOperationException($"The event with ID '{id}' has already passed its confirmation date.");
         
         eventMatch.MarkAsConfirmed();
-        SaveEvents();
-    }
-    public void MarkEventAsCancelled(string id)
-    {
-        Event eventMatch = GetEvent(id)
-                           ?? throw new KeyNotFoundException($"No event with ID '{id}' was found.");
-        
-        if(eventMatch.Status == EventStatus.Cancelled)
-            throw new InvalidOperationException($"Event with ID '{id}' is already marked as cancelled.");
-        
-        DateOnly today = DateOnly.FromDateTime(DateTime.Today);
-        if(eventMatch.Date < today)
-            throw new InvalidOperationException($"Cannot cancel an event whose date has already passed.");
-        
-        eventMatch.MarkAsCancelled();
         SaveEvents();
     }
     public void AddServiceToEvent(string eventId, string serviceId, int quantity)
@@ -360,6 +386,10 @@ public class VenueManager
         if (eventMatch.Status == EventStatus.Cancelled)
             throw new InvalidOperationException($"Cannot remove services from cancelled event '{eventId}'.");
 
+        DateOnly today = DateOnly.FromDateTime(DateTime.Today);
+        if (eventMatch.Date < today)
+            throw new InvalidOperationException($"Cannot remove services from a past event ('{eventId}').");
+
         eventMatch.RemoveService(serviceId);
         SaveEvents();
     }
@@ -370,6 +400,10 @@ public class VenueManager
 
         if (eventMatch.Status == EventStatus.Cancelled)
             throw new InvalidOperationException($"Event with ID '{id}' is already marked as cancelled.");
+
+        DateOnly today = DateOnly.FromDateTime(DateTime.Today);
+        if (eventMatch.Date < today)
+            throw new InvalidOperationException($"Cannot cancel an event whose date has already passed.");
 
         if (cancellationDate > eventMatch.Date)
             throw new InvalidOperationException("Cancellation date cannot be after the event date.");
@@ -404,8 +438,11 @@ public class VenueManager
     public IReadOnlyList<Client> GetClients()
     {
         return _events
+            .OrderByDescending(e => e.Date)
+            .ThenByDescending(e => e.Time)
             .Select(e => e.Client)
             .DistinctBy(c => c.Dni.Trim(), StringComparer.OrdinalIgnoreCase)
+            .OrderBy(c => c.FullName, StringComparer.OrdinalIgnoreCase)
             .ToList()
             .AsReadOnly();
     }

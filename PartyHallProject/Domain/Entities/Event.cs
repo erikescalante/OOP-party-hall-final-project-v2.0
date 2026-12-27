@@ -19,11 +19,19 @@ public class Event(
 {
     /**** FIELDS ****/
     public string Id { get; private set; } = id;
-    public Client Client { get; private set; } = client;
+    public Client Client { get; private set; } = client ?? throw new ArgumentNullException(nameof(client));
     public DateOnly Date { get; private set; } = date;
     public TimeOnly Time { get; private set; } = time;
-    public string Type { get; private set; } = type;
-    public string ManagerId { get; private set; } = managerId;
+    public string Type
+    {
+        get;
+        private set => field = ValidateRequiredText(value, "Type");
+    } = ValidateRequiredText(type, "Type");
+    public string ManagerId
+    {
+        get;
+        private set => field = ValidateRequiredText(value, "ManagerId");
+    } = ValidateRequiredText(managerId, "ManagerId");
 
     public decimal Deposit
     {
@@ -44,28 +52,57 @@ public class Event(
     /**** METHODS ****/
     public void MarkAsConfirmed() => Status = EventStatus.Confirmed;
     public void MarkAsCancelled() => Status = EventStatus.Cancelled;
-    public void AddService(ContractedService service) => _services.Add(service);
+
+    public void AddService(ContractedService service)
+    {
+        ArgumentNullException.ThrowIfNull(service);
+
+        if (_services.Any(s => string.Equals(s.ServiceId.Trim(), service.ServiceId.Trim(), StringComparison.OrdinalIgnoreCase)))
+            throw new InvalidOperationException($"Service '{service.Name}' is already added to event '{Id}'.");
+
+        _services.Add(service);
+    }
 
     public void RemoveService(string serviceId)
     {
-        ContractedService service = Services.FirstOrDefault(s => s.ServiceId == serviceId)
-                                    ?? throw new KeyNotFoundException($"No service with ID '{serviceId}' found in event");
+        string trimmedId = (serviceId ?? string.Empty).Trim();
+        ContractedService service = _services.FirstOrDefault(s =>
+                string.Equals(s.ServiceId.Trim(), trimmedId, StringComparison.OrdinalIgnoreCase))
+            ?? throw new KeyNotFoundException($"No service with ID '{serviceId}' found in event.");
 
         _services.Remove(service);
     }
+
     public void UpdateDetails(EventDto dto)
     {
-        ValidateDate(dto.Date);
+        ArgumentNullException.ThrowIfNull(dto);
+        ArgumentNullException.ThrowIfNull(dto.Client);
+
+        DateOnly validatedDate = ValidateDate(dto.Date);
+        string validatedType = ValidateRequiredText(dto.Type, "Type");
+        string validatedManagerId = ValidateRequiredText(dto.ManagerId, "ManagerId");
+        decimal validatedDeposit = ValidateNonNegative(dto.Deposit);
         
         Client = dto.Client;
-        Date = dto.Date;
+        Date = validatedDate;
         Time = dto.Time;
-        Type = dto.Type;
-        ManagerId = dto.ManagerId;
-        Deposit = dto.Deposit;
+        Type = validatedType;
+        ManagerId = validatedManagerId;
+        Deposit = validatedDeposit;
     }
+
+    public override string ToString()
+        => $"ID: {Id} | {Date:yyyy-MM-dd} {Time:HH:mm} | {Type} | Client: {Client.FullName} ({Client.Dni}) | ManagerId: {ManagerId} | Deposit: ${Deposit:N2} | Total: ${TotalAmount:N2} ({Status})";
     
     // ! Validate methods
+    private static string ValidateRequiredText(string value, string fieldName)
+    {
+        string trimmed = (value ?? string.Empty).Trim();
+        return string.IsNullOrWhiteSpace(trimmed)
+            ? throw new ArgumentException($"{fieldName} field cannot be empty.")
+            : trimmed;
+    }
+
     private static decimal ValidateNonNegative(decimal value)
         => value < 0
             ? throw new ArgumentException($"Deposit field cannot be negative.")
@@ -73,6 +110,6 @@ public class Event(
     
     private static DateOnly ValidateDate(DateOnly value)
         => value <= DateOnly.FromDateTime(DateTime.Today) 
-            ? throw new InvalidOperationException("Cannot book an event for a past date.")
+            ? throw new InvalidOperationException("Event date must be in the future (after today).")
             : value;
 }

@@ -42,11 +42,17 @@ public class EventManager(
     public override void UpdateInfo(EmployeeDto dto)
     {
         decimal newBonus = dto.SalaryBonus 
-                           ?? throw new InvalidOperationException("Salary bonus cannot be null for an event manager.");
+                           ?? throw new InvalidOperationException("SalaryBonus cannot be null for an event manager.");
         
-        ValidateNonNegative(newBonus, "Salary Bonus");
+        ValidateNonNegative(newBonus, "SalaryBonus");
         
         base.UpdateInfo(dto);
         SalaryBonus = newBonus;
+    }
+
+    public override string ToString()
+    {
+        string status = IsActive ? "Active" : "Inactive";
+        return $"[{FileNumber}] ID: {Id} | DNI: {Dni} | {LastName}, {FirstName} | {Job} (Manager) | Salary: ${Salary:N2} + Bonus: ${SalaryBonus:N2} = ${GetTotalSalary():N2} ({status})";
     }
 }

@@ -13,5 +13,9 @@ public record ContractedService(
     public decimal SubTotal => Quantity * UnitPrice;
     
     public static ContractedService FromService(Service service, int quantity)
-        => new(service.Id, service.Name, service.UnitPrice, quantity);
+    {
+        return quantity <= 0 
+            ? throw new ArgumentOutOfRangeException(nameof(quantity), "Quantity must be greater than zero.") 
+            : new ContractedService(service.Id, service.Name, service.UnitPrice, quantity);
+    }
 }

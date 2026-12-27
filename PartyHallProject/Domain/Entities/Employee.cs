@@ -20,20 +20,36 @@ public class Employee(
 {
     /**** FIELDS ****/
     public string Id { get; private set; } = id;
-    public string FirstName { get; private set; } = firstName;
-    public string LastName { get; private set; } = lastName;
+    public string FirstName
+    {
+        get;
+        private set => field = ValidateRequiredText(value, "FirstName");
+    } = ValidateRequiredText(firstName, "FirstName");
+    public string LastName
+    {
+        get;
+        private set => field = ValidateRequiredText(value, "LastName");
+    } = ValidateRequiredText(lastName, "LastName");
     public string Dni
     {
         get;
         private set => field = ValidateDni(value);
     } = ValidateDni(dni);
-    public string FileNumber { get; private set; } = fileNumber;
+    public string FileNumber
+    {
+        get;
+        private set => field = ValidateRequiredText(value, "FileNumber");
+    } = ValidateRequiredText(fileNumber, "FileNumber");
     public decimal Salary
     {
         get;
         private set => field = ValidateNonNegative(value, "Salary");
     } = ValidateNonNegative(salary, "Salary");
-    public string Job { get; private set; } = job;
+    public string Job
+    {
+        get;
+        private set => field = ValidateRequiredText(value, "Job");
+    } = ValidateRequiredText(job, "Job");
     public bool IsActive { get; private set; } = isActive;
 
     /**** CONSTRUCTOR ****/
@@ -47,18 +63,22 @@ public class Employee(
 
     public virtual void UpdateInfo(EmployeeDto dto)
     {
-        ValidateNonNegative(dto.Salary, "Salary");
-        ValidateDni(dto.Dni);
-        
-        if(GetType() == typeof(Employee) && dto.SalaryBonus != null)
+        if (GetType() == typeof(Employee) && dto.SalaryBonus != null)
             throw new InvalidOperationException($"SalaryBonus field not supported by non-manager employees.");
+
+        string validatedFirstName = ValidateRequiredText(dto.FirstName, "FirstName");
+        string validatedLastName = ValidateRequiredText(dto.LastName, "LastName");
+        string validatedDni = ValidateDni(dto.Dni);
+        string validatedFileNumber = ValidateRequiredText(dto.FileNumber, "FileNumber");
+        decimal validatedSalary = ValidateNonNegative(dto.Salary, "Salary");
+        string validatedJob = ValidateRequiredText(dto.Job, "Job");
         
-        FirstName = dto.FirstName;
-        LastName = dto.LastName;
-        Dni = dto.Dni;
-        FileNumber = dto.FileNumber;
-        Salary = dto.Salary;
-        Job = dto.Job;
+        FirstName = validatedFirstName;
+        LastName = validatedLastName;
+        Dni = validatedDni;
+        FileNumber = validatedFileNumber;
+        Salary = validatedSalary;
+        Job = validatedJob;
     }
 
     public override string ToString()
@@ -68,13 +88,24 @@ public class Employee(
     }
     
     // ! Validation methods
+    protected static string ValidateRequiredText(string value, string fieldName)
+    {
+        string trimmed = (value ?? string.Empty).Trim();
+        return string.IsNullOrWhiteSpace(trimmed)
+            ? throw new ArgumentException($"{fieldName} field cannot be empty.")
+            : trimmed;
+    }
+
     protected static decimal ValidateNonNegative(decimal value, string fieldName)
         => value < 0
             ? throw new ArgumentException($"{fieldName} field cannot be negative.")
             : value;
     
     protected static string ValidateDni(string value)
-        => string.IsNullOrWhiteSpace(value) || value.Length > 8
-            ? throw new ArgumentException("DNI field cannot be empty or exceed 8 characters.")
-            : value;
+    {
+        string trimmed = (value ?? string.Empty).Trim();
+        return string.IsNullOrWhiteSpace(trimmed) || trimmed.Length > 8 || !trimmed.All(char.IsDigit)
+            ? throw new ArgumentException("DNI field must be a numeric value of up to 8 digits.")
+            : trimmed;
+    }
 }
