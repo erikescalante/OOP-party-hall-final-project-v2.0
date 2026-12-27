@@ -77,6 +77,10 @@ public class VenueManager
     {
         return _services.AsReadOnly();
     }
+    public IReadOnlyList<Service> GetActiveServices()
+    {
+        return _services.Where(s => s.IsActive).ToList().AsReadOnly();
+    }
     public void DeactivateService(string id)
     {
         Service serviceMatch = GetService(id) ??
@@ -174,9 +178,18 @@ public class VenueManager
     {
         return _employees.AsReadOnly();
     }
+    public IReadOnlyList<Employee> GetActiveEmployees()
+    {
+        return _employees.Where(e => e.IsActive).ToList().AsReadOnly();
+    }
+
     public IReadOnlyList<EventManager> GetManagers()
     {
          return _employees.OfType<EventManager>().ToList().AsReadOnly();
+    }
+    public IReadOnlyList<EventManager> GetActiveManagers()
+    {
+        return _employees.OfType<EventManager>().Where(m => m.IsActive).ToList().AsReadOnly();
     }
     public void DeactivateEmployee(string id)
     {
