@@ -1,6 +1,7 @@
 using PartyHallProject.Domain.DTOs;
 using PartyHallProject.Domain.Entities;
 using PartyHallProject.Domain.Enums;
+using PartyHallProject.Exceptions;
 using PartyHallProject.Persistence;
 
 namespace PartyHallProject;
@@ -49,7 +50,7 @@ public class VenueManager
         
         if (serviceMatch != null)
         {
-            throw new InvalidOperationException(serviceMatch.IsActive 
+            throw new DuplicateEntityException(serviceMatch.IsActive 
                 ? $"Service with name '{serviceMatch.Name}' already exists." 
                 : $"Service with name '{serviceMatch.Name}' already exists and is marked as inactive."
             );
@@ -79,10 +80,10 @@ public class VenueManager
     public void DeactivateService(string id)
     {
         Service serviceMatch = GetService(id) ??
-                  throw new KeyNotFoundException($"No service with ID '{id}' was found.");
+                  throw new EntityNotFoundException("service", id);
         
         if(!serviceMatch.IsActive)
-            throw new InvalidOperationException($"Service with ID '{id}' is already inactive.");
+            throw new BusinessRuleException($"Service with ID '{id}' is already inactive.");
         
         serviceMatch.Deactivate();
         SaveServices();
@@ -90,10 +91,10 @@ public class VenueManager
     public void ReactivateService(string id)
     {
         Service serviceMatch = GetService(id) ??
-                               throw new KeyNotFoundException($"No service with ID '{id}' was found.");
+                               throw new EntityNotFoundException("service", id);
         
         if(serviceMatch.IsActive)
-            throw new InvalidOperationException($"Service with ID '{id}' is already active.");
+            throw new BusinessRuleException($"Service with ID '{id}' is already active.");
         
         serviceMatch.Activate();
         SaveServices();
@@ -104,17 +105,17 @@ public class VenueManager
         string name = (dto.Name ?? string.Empty).Trim();
 
         Service serviceMatch = GetService(id) ??
-                               throw new KeyNotFoundException($"No service with ID '{id}' was found.");
+                               throw new EntityNotFoundException("service", id);
         
         if(!serviceMatch.IsActive)
-            throw new InvalidOperationException($"Service with ID '{id}' is inactive. Activate it before updating.");
+            throw new BusinessRuleException($"Service with ID '{id}' is inactive. Activate it before updating.");
         
         bool conflict = _services.Any(s =>
             s.Id != serviceMatch.Id &&
             string.Equals(s.Name.Trim(), name, StringComparison.OrdinalIgnoreCase));
 
         if (conflict)
-            throw new InvalidOperationException($"Another service with name '{dto.Name}' already exists.");
+            throw new DuplicateEntityException($"Another service with name '{dto.Name}' already exists.");
         
         serviceMatch.UpdateDetails(dto);
         SaveServices();
@@ -133,7 +134,7 @@ public class VenueManager
             || string.Equals(e.FileNumber.Trim(), fileNumber, StringComparison.OrdinalIgnoreCase));
         if (employeeMatch != null)
         {
-            throw new InvalidOperationException(employeeMatch.IsActive 
+            throw new DuplicateEntityException(employeeMatch.IsActive 
                     ? "There is already an employee with the DNI/FileNumber entered." 
                     : "There is an inactive employee with the DNI/FileNumber entered."
                 );
@@ -181,16 +182,16 @@ public class VenueManager
     public void DeactivateEmployee(string id)
     {
         Employee employeeMatch = GetEmployee(id)
-                            ?? throw new KeyNotFoundException($"No employee with ID '{id}' was found.");
+                            ?? throw new EntityNotFoundException("employee", id);
 
         if (!employeeMatch.IsActive)
-            throw new InvalidOperationException($"Employee with ID '{id}' is already inactive.");
+            throw new BusinessRuleException($"Employee with ID '{id}' is already inactive.");
 
         DateOnly today = DateOnly.FromDateTime(DateTime.Today);
         if (employeeMatch is EventManager em && _events.Any(ev =>
                 ev.Status == EventStatus.Confirmed && ev.Date >= today && ev.ManagerId == em.Id))
         {
-            throw new InvalidOperationException(
+            throw new BusinessRuleException(
                 $"Employee with ID '{id}' has upcoming confirmed events assigned. Reassign them before deactivating.");
         }
 
@@ -200,10 +201,10 @@ public class VenueManager
     public void ReactivateEmployee(string id)
     {
         Employee employeeMatch = GetEmployee(id)
-                                 ?? throw new KeyNotFoundException($"No employee with ID '{id}' was found.");
+                                 ?? throw new EntityNotFoundException("employee", id);
         
         if (employeeMatch.IsActive)
-            throw new InvalidOperationException($"Employee with ID '{id}' is already active.");
+            throw new BusinessRuleException($"Employee with ID '{id}' is already active.");
         
         employeeMatch.Activate();
         SaveEmployees();
@@ -215,10 +216,10 @@ public class VenueManager
         string fileNumber = (dto.FileNumber ?? string.Empty).Trim();
 
         Employee employeeMatch = GetEmployee(id)
-                                 ?? throw new KeyNotFoundException($"No employee with ID '{id}' was found.");
+                                 ?? throw new EntityNotFoundException("employee", id);
 
         if (!employeeMatch.IsActive)
-            throw new InvalidOperationException($"Employee with ID '{id}' is inactive. Activate them before updating.");
+            throw new BusinessRuleException($"Employee with ID '{id}' is inactive. Activate them before updating.");
         
         bool conflict = _employees.Any(e =>
             e.Id != employeeMatch.Id &&
@@ -226,7 +227,7 @@ public class VenueManager
              string.Equals(e.FileNumber.Trim(), fileNumber, StringComparison.OrdinalIgnoreCase)));
 
         if (conflict)
-            throw new InvalidOperationException("Another employee already has the DNI or FileNumber entered.");
+            throw new DuplicateEntityException("Another employee already has the DNI or FileNumber entered.");
         
         employeeMatch.UpdateInfo(dto); 
         SaveEmployees();
@@ -239,10 +240,10 @@ public class VenueManager
         ArgumentNullException.ThrowIfNull(dto);
 
         if (_events.Any(e => Equals(e.Date, dto.Date) && e.Status == EventStatus.Confirmed))
-            throw new InvalidOperationException($"An event is already booked for the date '{dto.Date}'.");
+            throw new DateAlreadyBookedException(dto.Date);
         
         if (GetEmployee(dto.ManagerId) is not EventManager { IsActive: true })
-            throw new InvalidOperationException($"The ManagerId '{dto.ManagerId}' belongs to an event manager that does not exist or is currently inactive.");
+            throw new BusinessRuleException($"The ManagerId '{dto.ManagerId}' belongs to an event manager that does not exist or is currently inactive.");
 
         List<ContractedService> contractedServices = [];
         if (initialServices is { Count: > 0 })
@@ -254,13 +255,13 @@ public class VenueManager
                     throw new ArgumentOutOfRangeException(nameof(initialServices), "Service quantity must be greater than zero.");
 
                 Service serviceMatch = GetService(serviceId)
-                    ?? throw new KeyNotFoundException($"No service with ID '{serviceId}' was found.");
+                    ?? throw new EntityNotFoundException("service", serviceId);
 
                 if (!serviceMatch.IsActive)
-                    throw new InvalidOperationException($"Service '{serviceMatch.Name}' is inactive and cannot be added.");
+                    throw new BusinessRuleException($"Service '{serviceMatch.Name}' is inactive and cannot be added.");
 
                 if (!seenServiceIds.Add(serviceMatch.Id.Trim()))
-                    throw new InvalidOperationException($"Service '{serviceMatch.Name}' is duplicated in the booking request.");
+                    throw new DuplicateEntityException($"Service '{serviceMatch.Name}' is duplicated in the booking request.");
 
                 contractedServices.Add(ContractedService.FromService(serviceMatch, quantity));
             }
@@ -312,18 +313,18 @@ public class VenueManager
     public Event UpdateEvent(string id, EventDto dto)
     {
         Event eventMatch = GetEvent(id)
-                            ?? throw new KeyNotFoundException($"No event with ID '{id}' was found.");
+                            ?? throw new EntityNotFoundException("event", id);
         
         if (eventMatch.Status == EventStatus.Cancelled)
-            throw new InvalidOperationException(
+            throw new BusinessRuleException(
                 $"The event with ID '{id}' is cancelled. Re-confirm it before updating.");
 
         if (_events.Any(e => 
                 e.Id != eventMatch.Id && Equals(e.Date, dto.Date) && e.Status == EventStatus.Confirmed))
-            throw new InvalidOperationException($"An event is already booked for the date '{dto.Date}'");
+            throw new DateAlreadyBookedException(dto.Date);
 
         if (GetEmployee(dto.ManagerId) is not EventManager { IsActive: true })
-            throw new InvalidOperationException($"The ManagerId '{dto.ManagerId}' belongs to an event manager that does not exist or is currently inactive");
+            throw new BusinessRuleException($"The ManagerId '{dto.ManagerId}' belongs to an event manager that does not exist or is currently inactive.");
         
         eventMatch.UpdateDetails(dto);
         SaveEvents();
@@ -332,20 +333,20 @@ public class VenueManager
     public void MarkEventAsConfirmed(string id)
     {
         Event eventMatch = GetEvent(id)
-                        ?? throw new KeyNotFoundException($"No event with ID '{id}' was found.");
+                        ?? throw new EntityNotFoundException("event", id);
         
         if(eventMatch.Status == EventStatus.Confirmed)
-            throw new InvalidOperationException($"Event with ID '{id}' is already marked as confirmed.");
+            throw new BusinessRuleException($"Event with ID '{id}' is already marked as confirmed.");
         
         if (_events.Any(e => e.Id != eventMatch.Id && e.Date == eventMatch.Date && e.Status == EventStatus.Confirmed))
-            throw new InvalidOperationException($"Another event is already confirmed for the date '{eventMatch.Date}'.");
+            throw new DateAlreadyBookedException(eventMatch.Date, $"Another event is already confirmed for the date '{eventMatch.Date:yyyy-MM-dd}'.");
 
         if (GetEmployee(eventMatch.ManagerId) is not EventManager { IsActive: true })
-            throw new InvalidOperationException($"Assigned manager '{eventMatch.ManagerId}' does not exist or is inactive.");
+            throw new BusinessRuleException($"Assigned manager '{eventMatch.ManagerId}' does not exist or is inactive.");
         
         DateOnly today = DateOnly.FromDateTime(DateTime.Today);
         if(eventMatch.Date < today)
-            throw new InvalidOperationException($"The event with ID '{id}' has already passed its confirmation date.");
+            throw new BusinessRuleException($"The event with ID '{id}' has already passed its confirmation date.");
         
         eventMatch.MarkAsConfirmed();
         SaveEvents();
@@ -356,23 +357,23 @@ public class VenueManager
             throw new ArgumentOutOfRangeException(nameof(quantity), "Quantity must be greater than zero.");
 
         Event eventMatch = GetEvent(eventId)
-                           ?? throw new KeyNotFoundException($"No event with ID '{eventId}' was found.");
+                           ?? throw new EntityNotFoundException("event", eventId);
 
         if (eventMatch.Status == EventStatus.Cancelled)
-            throw new InvalidOperationException($"Cannot add services to cancelled event '{eventId}'.");
+            throw new BusinessRuleException($"Cannot add services to cancelled event '{eventId}'.");
 
         DateOnly today = DateOnly.FromDateTime(DateTime.Today);
         if (eventMatch.Date < today)
-            throw new InvalidOperationException($"Cannot add services to a past event ('{eventId}').");
+            throw new BusinessRuleException($"Cannot add services to a past event ('{eventId}').");
 
         Service serviceMatch = GetService(serviceId)
-                               ?? throw new KeyNotFoundException($"No service with ID '{serviceId}' was found.");
+                               ?? throw new EntityNotFoundException("service", serviceId);
 
         if (!serviceMatch.IsActive)
-            throw new InvalidOperationException($"Service '{serviceMatch.Name}' is inactive and cannot be added.");
+            throw new BusinessRuleException($"Service '{serviceMatch.Name}' is inactive and cannot be added.");
 
         if (eventMatch.Services.Any(s => string.Equals(s.ServiceId.Trim(), serviceMatch.Id.Trim(), StringComparison.OrdinalIgnoreCase)))
-            throw new InvalidOperationException($"Service '{serviceMatch.Name}' is already added to event '{eventId}'.");
+            throw new DuplicateEntityException($"Service '{serviceMatch.Name}' is already added to event '{eventId}'.");
 
         ContractedService contracted = ContractedService.FromService(serviceMatch, quantity);
         eventMatch.AddService(contracted);
@@ -381,14 +382,14 @@ public class VenueManager
     public void RemoveServiceFromEvent(string eventId, string serviceId)
     {
         Event eventMatch = GetEvent(eventId)
-                           ?? throw new KeyNotFoundException($"No event with ID '{eventId}' was found.");
+                           ?? throw new EntityNotFoundException("event", eventId);
 
         if (eventMatch.Status == EventStatus.Cancelled)
-            throw new InvalidOperationException($"Cannot remove services from cancelled event '{eventId}'.");
+            throw new BusinessRuleException($"Cannot remove services from cancelled event '{eventId}'.");
 
         DateOnly today = DateOnly.FromDateTime(DateTime.Today);
         if (eventMatch.Date < today)
-            throw new InvalidOperationException($"Cannot remove services from a past event ('{eventId}').");
+            throw new BusinessRuleException($"Cannot remove services from a past event ('{eventId}').");
 
         eventMatch.RemoveService(serviceId);
         SaveEvents();
@@ -396,17 +397,17 @@ public class VenueManager
     public CancellationSummary CancelEvent(string id, DateOnly cancellationDate)
     {
         Event eventMatch = GetEvent(id)
-                           ?? throw new KeyNotFoundException($"No event with ID '{id}' was found.");
+                           ?? throw new EntityNotFoundException("event", id);
 
         if (eventMatch.Status == EventStatus.Cancelled)
-            throw new InvalidOperationException($"Event with ID '{id}' is already marked as cancelled.");
+            throw new BusinessRuleException($"Event with ID '{id}' is already marked as cancelled.");
 
         DateOnly today = DateOnly.FromDateTime(DateTime.Today);
         if (eventMatch.Date < today)
-            throw new InvalidOperationException($"Cannot cancel an event whose date has already passed.");
+            throw new BusinessRuleException($"Cannot cancel an event whose date has already passed.");
 
         if (cancellationDate > eventMatch.Date)
-            throw new InvalidOperationException("Cancellation date cannot be after the event date.");
+            throw new BusinessRuleException("Cancellation date cannot be after the event date.");
 
         bool moreThanOneMonthNotice = cancellationDate < eventMatch.Date.AddMonths(-1);
         CancellationSummary summary;

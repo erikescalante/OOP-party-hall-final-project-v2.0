@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using PartyHallProject.Domain.DTOs;
 using PartyHallProject.Domain.Helpers;
+using PartyHallProject.Exceptions;
 
 namespace PartyHallProject.Domain.Entities;
 
@@ -64,7 +65,7 @@ public class Employee(
     public virtual void UpdateInfo(EmployeeDto dto)
     {
         if (GetType() == typeof(Employee) && dto.SalaryBonus != null)
-            throw new InvalidOperationException($"SalaryBonus field not supported by non-manager employees.");
+            throw new BusinessRuleException("SalaryBonus field not supported by non-manager employees.");
 
         string validatedFirstName = ValidateRequiredText(dto.FirstName, "FirstName");
         string validatedLastName = ValidateRequiredText(dto.LastName, "LastName");

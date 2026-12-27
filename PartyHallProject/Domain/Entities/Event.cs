@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 using PartyHallProject.Domain.DTOs;
 using PartyHallProject.Domain.Enums;
 using PartyHallProject.Domain.Helpers;
+using PartyHallProject.Exceptions;
 
 namespace PartyHallProject.Domain.Entities;
 
@@ -58,7 +59,7 @@ public class Event(
         ArgumentNullException.ThrowIfNull(service);
 
         if (_services.Any(s => string.Equals(s.ServiceId.Trim(), service.ServiceId.Trim(), StringComparison.OrdinalIgnoreCase)))
-            throw new InvalidOperationException($"Service '{service.Name}' is already added to event '{Id}'.");
+            throw new DuplicateEntityException($"Service '{service.Name}' is already added to event '{Id}'.");
 
         _services.Add(service);
     }
@@ -68,7 +69,7 @@ public class Event(
         string trimmedId = (serviceId ?? string.Empty).Trim();
         ContractedService service = _services.FirstOrDefault(s =>
                 string.Equals(s.ServiceId.Trim(), trimmedId, StringComparison.OrdinalIgnoreCase))
-            ?? throw new KeyNotFoundException($"No service with ID '{serviceId}' found in event.");
+            ?? throw new EntityNotFoundException("contracted service", serviceId, $"No service with ID '{serviceId}' found in event.");
 
         _services.Remove(service);
     }
@@ -110,6 +111,6 @@ public class Event(
     
     private static DateOnly ValidateDate(DateOnly value)
         => value <= DateOnly.FromDateTime(DateTime.Today) 
-            ? throw new InvalidOperationException("Event date must be in the future (after today).")
+            ? throw new BusinessRuleException("Event date must be in the future (after today).")
             : value;
 }

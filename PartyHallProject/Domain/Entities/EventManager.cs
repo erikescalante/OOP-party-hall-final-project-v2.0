@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using PartyHallProject.Domain.DTOs;
 using PartyHallProject.Domain.Helpers;
+using PartyHallProject.Exceptions;
 
 namespace PartyHallProject.Domain.Entities;
 
@@ -42,7 +43,7 @@ public class EventManager(
     public override void UpdateInfo(EmployeeDto dto)
     {
         decimal newBonus = dto.SalaryBonus 
-                           ?? throw new InvalidOperationException("SalaryBonus cannot be null for an event manager.");
+                           ?? throw new BusinessRuleException("SalaryBonus cannot be null for an event manager.");
         
         ValidateNonNegative(newBonus, "SalaryBonus");
         
