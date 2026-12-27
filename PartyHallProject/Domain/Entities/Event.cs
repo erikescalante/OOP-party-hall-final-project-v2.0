@@ -74,6 +74,21 @@ public class Event(
         _services.Remove(service);
     }
 
+    public void UpdateServiceQuantity(string serviceId, int newQuantity)
+    {
+        if (newQuantity <= 0)
+            throw new ArgumentOutOfRangeException(nameof(newQuantity), "Quantity must be greater than zero.");
+
+        string trimmedId = (serviceId ?? string.Empty).Trim();
+        int index = _services.FindIndex(s =>
+            string.Equals(s.ServiceId.Trim(), trimmedId, StringComparison.OrdinalIgnoreCase));
+
+        if (index == -1)
+            throw new EntityNotFoundException("contracted service", serviceId, $"No service with ID '{serviceId}' found in event.");
+
+        _services[index] = _services[index] with { Quantity = newQuantity };
+    }
+
     public void UpdateDetails(EventDto dto)
     {
         ArgumentNullException.ThrowIfNull(dto);

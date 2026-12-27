@@ -174,7 +174,6 @@ public class VenueManager
     {
         return _employees.AsReadOnly();
     }
-
     public IReadOnlyList<EventManager> GetManagers()
     {
          return _employees.OfType<EventManager>().ToList().AsReadOnly();
@@ -392,6 +391,24 @@ public class VenueManager
             throw new BusinessRuleException($"Cannot remove services from a past event ('{eventId}').");
 
         eventMatch.RemoveService(serviceId);
+        SaveEvents();
+    }
+    public void UpdateServiceQuantityInEvent(string eventId, string serviceId, int newQuantity)
+    {
+        if (newQuantity <= 0)
+            throw new ArgumentOutOfRangeException(nameof(newQuantity), "Quantity must be greater than zero.");
+
+        Event eventMatch = GetEvent(eventId)
+                           ?? throw new EntityNotFoundException("event", eventId);
+
+        if (eventMatch.Status == EventStatus.Cancelled)
+            throw new BusinessRuleException($"Cannot update services in cancelled event '{eventId}'.");
+
+        DateOnly today = DateOnly.FromDateTime(DateTime.Today);
+        if (eventMatch.Date < today)
+            throw new BusinessRuleException($"Cannot update services in a past event ('{eventId}').");
+
+        eventMatch.UpdateServiceQuantity(serviceId, newQuantity);
         SaveEvents();
     }
     public CancellationSummary CancelEvent(string id, DateOnly cancellationDate)
