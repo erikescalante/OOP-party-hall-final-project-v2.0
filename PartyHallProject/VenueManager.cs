@@ -57,7 +57,7 @@ public class VenueManager
         }
 
         var service = new Service(
-            dto.Name,
+            name,
             dto.Description,
             dto.UnitPrice
             );
@@ -148,8 +148,8 @@ public class VenueManager
             ? new EventManager(
                 dto.FirstName, 
                 dto.LastName, 
-                dto.Dni, 
-                dto.FileNumber, 
+                dni, 
+                fileNumber, 
                 dto.Salary, 
                 dto.Job, 
                 bonus
@@ -157,8 +157,8 @@ public class VenueManager
             : new Employee(
                 dto.FirstName, 
                 dto.LastName, 
-                dto.Dni, 
-                dto.FileNumber, 
+                dni, 
+                fileNumber, 
                 dto.Salary, 
                 dto.Job
                 );

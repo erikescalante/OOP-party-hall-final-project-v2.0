@@ -47,7 +47,7 @@ public class Service(
         Name = validatedName;
         Description = validatedDescription;
         UnitPrice = validatedPrice;
-    }w
+    }
     
     public override string ToString()
     { 

@@ -16,7 +16,7 @@ public class Event(
     string managerId,
     decimal deposit,
     EventStatus status,
-    List<ContractedService> services)
+    IReadOnlyList<ContractedService>? services)
 {
     /**** FIELDS ****/
     public string Id { get; private set; } = id;
@@ -40,7 +40,7 @@ public class Event(
         private set => field = ValidateNonNegative(value);
     } = ValidateNonNegative(deposit);
     public EventStatus Status { get; private set; } = status;
-    private readonly List<ContractedService> _services = services ?? [];
+    private readonly List<ContractedService> _services = services?.ToList() ?? [];
     [JsonInclude] public IReadOnlyList<ContractedService> Services => _services.AsReadOnly();
     [JsonIgnore] public decimal TotalAmount => _services.Sum(s => s.SubTotal);
     
@@ -69,7 +69,7 @@ public class Event(
         string trimmedId = (serviceId ?? string.Empty).Trim();
         ContractedService service = _services.FirstOrDefault(s =>
                 string.Equals(s.ServiceId.Trim(), trimmedId, StringComparison.OrdinalIgnoreCase))
-            ?? throw new EntityNotFoundException("contracted service", serviceId, $"No service with ID '{serviceId}' found in event.");
+            ?? throw new EntityNotFoundException("contracted service", trimmedId, $"No service with ID '{trimmedId}' found in event.");
 
         _services.Remove(service);
     }
@@ -84,7 +84,7 @@ public class Event(
             string.Equals(s.ServiceId.Trim(), trimmedId, StringComparison.OrdinalIgnoreCase));
 
         if (index == -1)
-            throw new EntityNotFoundException("contracted service", serviceId, $"No service with ID '{serviceId}' found in event.");
+            throw new EntityNotFoundException("contracted service", trimmedId, $"No service with ID '{trimmedId}' found in event.");
 
         _services[index] = _services[index] with { Quantity = newQuantity };
     }
