@@ -1,0 +1,372 @@
+[
+  {
+    "Id": "e01a4b2",
+    "Client": {
+      "Dni": "34567812",
+      "FullName": "Mariana Lopez"
+    },
+    "Date": "2026-10-10",
+    "Time": "20:00:00",
+    "Type": "Wedding",
+    "ManagerId": "d91e4f6",
+    "Deposit": 2000,
+    "Status": "Confirmed",
+    "Services": [
+      { "ServiceId": "b72d9e4", "Name": "Catering", "UnitPrice": 1500, "Quantity": 1 },
+      { "ServiceId": "c91a5f3", "Name": "Open Bar", "UnitPrice": 1200, "Quantity": 1 },
+      { "ServiceId": "d64e2b8", "Name": "DJ", "UnitPrice": 500, "Quantity": 1 },
+      { "ServiceId": "e35c7a1", "Name": "Photography", "UnitPrice": 800, "Quantity": 1 }
+    ]
+  },
+  {
+    "Id": "e02c7d9",
+    "Client": {
+      "Dni": "29812345",
+      "FullName": "Diego Perez"
+    },
+    "Date": "2026-10-24",
+    "Time": "13:00:00",
+    "Type": "Baptism",
+    "ManagerId": "4d82a6f",
+    "Deposit": 800,
+    "Status": "Confirmed",
+    "Services": [
+      { "ServiceId": "b72d9e4", "Name": "Catering", "UnitPrice": 1500, "Quantity": 1 },
+      { "ServiceId": "a52d8c9", "Name": "Decoration", "UnitPrice": 700, "Quantity": 1 },
+      { "ServiceId": "a64e8c1", "Name": "Kids Entertainment", "UnitPrice": 600, "Quantity": 1 }
+    ]
+  },
+  {
+    "Id": "e03f1a8",
+    "Client": {
+      "Dni": "31209876",
+      "FullName": "Sofia Alvarez"
+    },
+    "Date": "2026-11-07",
+    "Time": "21:30:00",
+    "Type": "15th Birthday",
+    "ManagerId": "c38d7e2",
+    "Deposit": 1500,
+    "Status": "Confirmed",
+    "Services": [
+      { "ServiceId": "b72d9e4", "Name": "Catering", "UnitPrice": 1500, "Quantity": 1 },
+      { "ServiceId": "d64e2b8", "Name": "DJ", "UnitPrice": 500, "Quantity": 1 },
+      { "ServiceId": "b46f1e3", "Name": "Lighting", "UnitPrice": 450, "Quantity": 1 },
+      { "ServiceId": "b39f2d7", "Name": "Dance Floor", "UnitPrice": 550, "Quantity": 1 },
+      { "ServiceId": "c85a1e6", "Name": "Special Effects", "UnitPrice": 750, "Quantity": 1 }
+    ]
+  },
+  {
+    "Id": "e04b5e1",
+    "Client": {
+      "Dni": "27651234",
+      "FullName": "Alejandro Ruiz"
+    },
+    "Date": "2026-11-21",
+    "Time": "19:00:00",
+    "Type": "Corporate Party",
+    "ManagerId": "8e31c7b",
+    "Deposit": 1200,
+    "Status": "Cancelled",
+    "Services": [
+      { "ServiceId": "b72d9e4", "Name": "Catering", "UnitPrice": 1500, "Quantity": 1 },
+      { "ServiceId": "d83b5f2", "Name": "Waiters", "UnitPrice": 400, "Quantity": 2 },
+      { "ServiceId": "a83f1c2", "Name": "Security", "UnitPrice": 400, "Quantity": 1 }
+    ]
+  },
+  {
+    "Id": "e05d9c3",
+    "Client": {
+      "Dni": "33445566",
+      "FullName": "Lucia Gomez"
+    },
+    "Date": "2026-12-05",
+    "Time": "20:30:00",
+    "Type": "Anniversary",
+    "ManagerId": "3b85d1e",
+    "Deposit": 1000,
+    "Status": "Confirmed",
+    "Services": [
+      { "ServiceId": "b72d9e4", "Name": "Catering", "UnitPrice": 1500, "Quantity": 1 },
+      { "ServiceId": "f92d6b4", "Name": "Live Music", "UnitPrice": 1100, "Quantity": 1 },
+      { "ServiceId": "a52d8c9", "Name": "Decoration", "UnitPrice": 700, "Quantity": 1 }
+    ]
+  },
+  {
+    "Id": "e06a2f7",
+    "Client": {
+      "Dni": "30998877",
+      "FullName": "Martin Diaz"
+    },
+    "Date": "2026-12-19",
+    "Time": "21:00:00",
+    "Type": "Graduation",
+    "ManagerId": "a76c3f2",
+    "Deposit": 1100,
+    "Status": "Confirmed",
+    "Services": [
+      { "ServiceId": "c91a5f3", "Name": "Open Bar", "UnitPrice": 1200, "Quantity": 1 },
+      { "ServiceId": "d64e2b8", "Name": "DJ", "UnitPrice": 500, "Quantity": 1 },
+      { "ServiceId": "c27a9d5", "Name": "Cleaning", "UnitPrice": 300, "Quantity": 1 }
+    ]
+  },
+  {
+    "Id": "e07e8b4",
+    "Client": {
+      "Dni": "35112233",
+      "FullName": "Paula Morales"
+    },
+    "Date": "2027-01-09",
+    "Time": "20:00:00",
+    "Type": "Birthday Party",
+    "ManagerId": "d91e4f6",
+    "Deposit": 600,
+    "Status": "Confirmed",
+    "Services": [
+      { "ServiceId": "d64e2b8", "Name": "DJ", "UnitPrice": 500, "Quantity": 1 },
+      { "ServiceId": "b46f1e3", "Name": "Lighting", "UnitPrice": 450, "Quantity": 1 },
+      { "ServiceId": "c91a5f3", "Name": "Open Bar", "UnitPrice": 1200, "Quantity": 1 }
+    ]
+  },
+  {
+    "Id": "e08c3a5",
+    "Client": {
+      "Dni": "32446688",
+      "FullName": "Javier Navarro"
+    },
+    "Date": "2027-01-16",
+    "Time": "18:30:00",
+    "Type": "Corporate Party",
+    "ManagerId": "c38d7e2",
+    "Deposit": 1000,
+    "Status": "Confirmed",
+    "Services": [
+      { "ServiceId": "b72d9e4", "Name": "Catering", "UnitPrice": 1500, "Quantity": 1 },
+      { "ServiceId": "d83b5f2", "Name": "Waiters", "UnitPrice": 400, "Quantity": 3 },
+      { "ServiceId": "e71c3a8", "Name": "Valet Parking", "UnitPrice": 350, "Quantity": 1 }
+    ]
+  },
+  {
+    "Id": "e09f6d2",
+    "Client": {
+      "Dni": "36778899",
+      "FullName": "Renata Molina"
+    },
+    "Date": "2027-01-23",
+    "Time": "21:00:00",
+    "Type": "15th Birthday",
+    "ManagerId": "8e31c7b",
+    "Deposit": 1800,
+    "Status": "Confirmed",
+    "Services": [
+      { "ServiceId": "b72d9e4", "Name": "Catering", "UnitPrice": 1500, "Quantity": 1 },
+      { "ServiceId": "d64e2b8", "Name": "DJ", "UnitPrice": 500, "Quantity": 1 },
+      { "ServiceId": "e35c7a1", "Name": "Photography", "UnitPrice": 800, "Quantity": 1 },
+      { "ServiceId": "f18b4d6", "Name": "Videography", "UnitPrice": 950, "Quantity": 1 },
+      { "ServiceId": "b39f2d7", "Name": "Dance Floor", "UnitPrice": 550, "Quantity": 1 }
+    ]
+  },
+  {
+    "Id": "e10b1c8",
+    "Client": {
+      "Dni": "34567812",
+      "FullName": "Mariana Lopez"
+    },
+    "Date": "2027-01-30",
+    "Time": "14:00:00",
+    "Type": "Baby Shower",
+    "ManagerId": "3b85d1e",
+    "Deposit": 500,
+    "Status": "Confirmed",
+    "Services": [
+      { "ServiceId": "a52d8c9", "Name": "Decoration", "UnitPrice": 700, "Quantity": 1 },
+      { "ServiceId": "a64e8c1", "Name": "Kids Entertainment", "UnitPrice": 600, "Quantity": 1 },
+      { "ServiceId": "c27a9d5", "Name": "Cleaning", "UnitPrice": 300, "Quantity": 1 }
+    ]
+  },
+  {
+    "Id": "e11d4f6",
+    "Client": {
+      "Dni": "28554433",
+      "FullName": "Tomas Cabrera"
+    },
+    "Date": "2027-02-06",
+    "Time": "20:00:00",
+    "Type": "Wedding",
+    "ManagerId": "d91e4f6",
+    "Deposit": 2500,
+    "Status": "Confirmed",
+    "Services": [
+      { "ServiceId": "b72d9e4", "Name": "Catering", "UnitPrice": 1500, "Quantity": 1 },
+      { "ServiceId": "c91a5f3", "Name": "Open Bar", "UnitPrice": 1200, "Quantity": 1 },
+      { "ServiceId": "e35c7a1", "Name": "Photography", "UnitPrice": 800, "Quantity": 1 },
+      { "ServiceId": "f18b4d6", "Name": "Videography", "UnitPrice": 950, "Quantity": 1 },
+      { "ServiceId": "a83f1c2", "Name": "Security", "UnitPrice": 400, "Quantity": 2 }
+    ]
+  },
+  {
+    "Id": "e12a9e3",
+    "Client": {
+      "Dni": "37889900",
+      "FullName": "Valeria Castro"
+    },
+    "Date": "2027-02-14",
+    "Time": "21:00:00",
+    "Type": "Anniversary",
+    "ManagerId": "c38d7e2",
+    "Deposit": 700,
+    "Status": "Cancelled",
+    "Services": [
+      { "ServiceId": "a52d8c9", "Name": "Decoration", "UnitPrice": 700, "Quantity": 1 },
+      { "ServiceId": "d64e2b8", "Name": "DJ", "UnitPrice": 500, "Quantity": 1 }
+    ]
+  },
+  {
+    "Id": "e13c2b7",
+    "Client": {
+      "Dni": "30112299",
+      "FullName": "Nicolas Vega"
+    },
+    "Date": "2027-02-20",
+    "Time": "19:30:00",
+    "Type": "Birthday Party",
+    "ManagerId": "8e31c7b",
+    "Deposit": 850,
+    "Status": "Confirmed",
+    "Services": [
+      { "ServiceId": "c91a5f3", "Name": "Open Bar", "UnitPrice": 1200, "Quantity": 1 },
+      { "ServiceId": "d83b5f2", "Name": "Waiters", "UnitPrice": 400, "Quantity": 2 },
+      { "ServiceId": "c27a9d5", "Name": "Cleaning", "UnitPrice": 300, "Quantity": 1 }
+    ]
+  },
+  {
+    "Id": "e14f5a1",
+    "Client": {
+      "Dni": "31209876",
+      "FullName": "Sofia Alvarez"
+    },
+    "Date": "2027-03-06",
+    "Time": "12:30:00",
+    "Type": "Baptism",
+    "ManagerId": "3b85d1e",
+    "Deposit": 900,
+    "Status": "Confirmed",
+    "Services": [
+      { "ServiceId": "b72d9e4", "Name": "Catering", "UnitPrice": 1500, "Quantity": 1 },
+      { "ServiceId": "e35c7a1", "Name": "Photography", "UnitPrice": 800, "Quantity": 1 },
+      { "ServiceId": "a52d8c9", "Name": "Decoration", "UnitPrice": 700, "Quantity": 1 }
+    ]
+  },
+  {
+    "Id": "e15b8d4",
+    "Client": {
+      "Dni": "26998811",
+      "FullName": "Gonzalo Ferreyra"
+    },
+    "Date": "2027-03-20",
+    "Time": "20:00:00",
+    "Type": "Corporate Party",
+    "ManagerId": "d91e4f6",
+    "Deposit": 1400,
+    "Status": "Confirmed",
+    "Services": [
+      { "ServiceId": "b72d9e4", "Name": "Catering", "UnitPrice": 1500, "Quantity": 1 },
+      { "ServiceId": "a83f1c2", "Name": "Security", "UnitPrice": 400, "Quantity": 2 },
+      { "ServiceId": "e71c3a8", "Name": "Valet Parking", "UnitPrice": 350, "Quantity": 2 }
+    ]
+  },
+  {
+    "Id": "e16d7c9",
+    "Client": {
+      "Dni": "38123456",
+      "FullName": "Julieta Sosa"
+    },
+    "Date": "2027-04-03",
+    "Time": "21:30:00",
+    "Type": "15th Birthday",
+    "ManagerId": "c38d7e2",
+    "Deposit": 1600,
+    "Status": "Confirmed",
+    "Services": [
+      { "ServiceId": "b72d9e4", "Name": "Catering", "UnitPrice": 1500, "Quantity": 1 },
+      { "ServiceId": "d64e2b8", "Name": "DJ", "UnitPrice": 500, "Quantity": 1 },
+      { "ServiceId": "b46f1e3", "Name": "Lighting", "UnitPrice": 450, "Quantity": 1 },
+      { "ServiceId": "b39f2d7", "Name": "Dance Floor", "UnitPrice": 550, "Quantity": 1 }
+    ]
+  },
+  {
+    "Id": "e17a3e2",
+    "Client": {
+      "Dni": "29812345",
+      "FullName": "Diego Perez"
+    },
+    "Date": "2027-04-17",
+    "Time": "19:00:00",
+    "Type": "Graduation",
+    "ManagerId": "8e31c7b",
+    "Deposit": 950,
+    "Status": "Confirmed",
+    "Services": [
+      { "ServiceId": "c91a5f3", "Name": "Open Bar", "UnitPrice": 1200, "Quantity": 1 },
+      { "ServiceId": "d64e2b8", "Name": "DJ", "UnitPrice": 500, "Quantity": 1 },
+      { "ServiceId": "e35c7a1", "Name": "Photography", "UnitPrice": 800, "Quantity": 1 }
+    ]
+  },
+  {
+    "Id": "e18c6f8",
+    "Client": {
+      "Dni": "39456789",
+      "FullName": "Ramiro Medina"
+    },
+    "Date": "2027-05-08",
+    "Time": "20:30:00",
+    "Type": "Wedding",
+    "ManagerId": "3b85d1e",
+    "Deposit": 2200,
+    "Status": "Cancelled",
+    "Services": [
+      { "ServiceId": "b72d9e4", "Name": "Catering", "UnitPrice": 1500, "Quantity": 1 },
+      { "ServiceId": "c91a5f3", "Name": "Open Bar", "UnitPrice": 1200, "Quantity": 1 },
+      { "ServiceId": "a52d8c9", "Name": "Decoration", "UnitPrice": 700, "Quantity": 1 }
+    ]
+  },
+  {
+    "Id": "e19f2b5",
+    "Client": {
+      "Dni": "33445566",
+      "FullName": "Lucia Gomez"
+    },
+    "Date": "2027-05-22",
+    "Time": "15:00:00",
+    "Type": "Kids Party",
+    "ManagerId": "d91e4f6",
+    "Deposit": 450,
+    "Status": "Confirmed",
+    "Services": [
+      { "ServiceId": "a64e8c1", "Name": "Kids Entertainment", "UnitPrice": 600, "Quantity": 2 },
+      { "ServiceId": "a52d8c9", "Name": "Decoration", "UnitPrice": 700, "Quantity": 1 },
+      { "ServiceId": "c27a9d5", "Name": "Cleaning", "UnitPrice": 300, "Quantity": 1 }
+    ]
+  },
+  {
+    "Id": "e20b9a1",
+    "Client": {
+      "Dni": "31776655",
+      "FullName": "Agustin Herrera"
+    },
+    "Date": "2027-06-12",
+    "Time": "20:00:00",
+    "Type": "Wedding",
+    "ManagerId": "c38d7e2",
+    "Deposit": 2600,
+    "Status": "Confirmed",
+    "Services": [
+      { "ServiceId": "b72d9e4", "Name": "Catering", "UnitPrice": 1500, "Quantity": 1 },
+      { "ServiceId": "c91a5f3", "Name": "Open Bar", "UnitPrice": 1200, "Quantity": 1 },
+      { "ServiceId": "e35c7a1", "Name": "Photography", "UnitPrice": 800, "Quantity": 1 },
+      { "ServiceId": "f18b4d6", "Name": "Videography", "UnitPrice": 950, "Quantity": 1 },
+      { "ServiceId": "b39f2d7", "Name": "Dance Floor", "UnitPrice": 550, "Quantity": 1 },
+      { "ServiceId": "e71c3a8", "Name": "Valet Parking", "UnitPrice": 350, "Quantity": 1 }
+    ]
+  }
+]
